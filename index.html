@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>秦宇 (Qin Yu)｜Test Development &amp; AI Evaluation</title>
+  <meta name="description" content="秦宇个人主页与在线简历，聚焦测试开发、自动化测试工程、AI 应用与大模型评测、半导体及 AOI 设备上位机软件测试。" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-fg: #ffffff;
+      --tag-bg: #f1f5f9;
+      --ok: #059669;
+      --code-bg: #f1f5f9;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    [data-theme="dark"] {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --border: #30363d;
+      --accent: #2dd4bf;
+      --accent-fg: #042f2e;
+      --tag-bg: #21262d;
+      --ok: #34d399;
+      --code-bg: #0d1117;
+      --shadow: none;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 56px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--text); }
+    .monogram {
+      width: 28px; height: 28px; border-radius: 6px;
+      background: var(--accent); color: var(--accent-fg);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700; letter-spacing: -0.02em;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s, opacity 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { opacity: 0.9; }
+
+    /* Sections */
+    main { padding: 36px 0 56px; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .section { margin-top: 40px; }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-head h2 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+    .section-label { font-size: 12px; color: var(--muted); }
+
+    /* Hero */
+    .hero { padding-bottom: 28px; border-bottom: 1px solid var(--border); }
+    .eyebrow { font-size: 12px; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 8px; font-weight: 600; }
+    .hero h1 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 38px); line-height: 1.2; letter-spacing: -0.02em; }
+    .hero h1 span { color: var(--muted); font-weight: 400; font-size: 0.72em; }
+    .hero-desc { margin: 0; max-width: 680px; color: var(--muted); font-size: 15px; }
+    .hero-desc strong { color: var(--text); font-weight: 600; }
+    .path-grid {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      font-size: 13px;
+    }
+    .path-step-k { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .path-step-v { font-weight: 600; }
+
+    /* Cards & Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .card-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .card h3 { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+    .card p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    /* Timeline */
+    .timeline { border-left: 1px solid var(--border); padding-left: 20px; margin-left: 4px; display: flex; flex-direction: column; gap: 20px; }
+    .tl-item { padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .tl-item:last-child { padding-bottom: 0; border-bottom: none; }
+    .tl-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+    .tl-title { font-size: 15px; font-weight: 600; margin: 0; }
+    .badge-ok {
+      display: inline-block; font-size: 12px; padding: 1px 7px; border-radius: 4px;
+      border: 1px solid var(--border); color: var(--ok); margin-left: 8px; vertical-align: middle;
+    }
+    .tl-date { font-size: 12px; color: var(--muted); }
+    .tl-item ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
+    .tl-item li { margin-bottom: 4px; }
+
+    /* Tags & Code */
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-size: 12px; padding: 4px 10px; border-radius: 5px;
+      border: 1px solid var(--border); background: var(--tag-bg); color: var(--text);
+    }
+    .clean-list { margin: 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+    .clean-list li { margin-bottom: 6px; }
+    .clean-list strong { color: var(--text); }
+    pre.principles {
+      margin: 0; padding: 16px; border-radius: 8px;
+      background: var(--code-bg); border: 1px solid var(--border);
+      overflow-x: auto; font-size: 12px; line-height: 1.75; color: var(--text);
+    }
+
+    /* Resume Sheet */
+    .resume-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 16px; padding: 12px 16px; border-radius: 8px;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .resume-sheet {
+      max-width: 820px; margin: 0 auto; padding: 36px 40px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    }
+    .resume-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;
+      padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
+    }
+    .resume-header h1 { margin: 0; font-size: 26px; letter-spacing: -0.02em; }
+    .resume-role { margin: 4px 0 0; color: var(--accent); font-weight: 600; font-size: 14px; }
+    .resume-meta { font-size: 12px; color: var(--muted); text-align: right; line-height: 1.7; }
+    .resume-sec { margin-bottom: 20px; }
+    .resume-sec h2 {
+      margin: 0 0 10px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 4px;
+    }
+    .resume-sec p, .resume-sec li { font-size: 13px; }
+    .resume-sec ul { margin: 6px 0 0; padding-left: 18px; }
+    .resume-exp { margin-bottom: 14px; }
+    .resume-exp:last-child { margin-bottom: 0; }
+
+    footer {
+      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+      font-size: 12px; color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .resume-sheet { padding: 22px 18px; }
+      .resume-meta { text-align: left; }
+    }
+    @media print {
+      body { background: #ffffff !important; color: #111827 !important; }
+      .no-print { display: none !important; }
+      .view { display: none !important; }
+      #view-resume { display: block !important; }
+      main { padding: 0 !important; }
+      .container { max-width: 100% !important; padding: 0 !important; }
+      .resume-sheet { border: none !important; padding: 0 !important; max-width: 100% !important; background: #ffffff !important; }
+      .resume-sheet * { color: #111827 !important; border-color: #d1d5db !important; background: transparent !important; }
+      @page { size: A4; margin: 14mm 15mm; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="monogram">QY</span>
+        <span>秦宇 · Qin Yu</span>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-primary" data-view="home">个人主页</button>
+        <button type="button" class="btn" data-view="resume">在线简历（A4）</button>
+        <a class="btn" href="https://github.com/yuyuyu6631" target="_blank" rel="noopener">GitHub</a>
+        <button type="button" class="btn" id="themeBtn" aria-label="切换明暗主题">切换主题</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <p class="eyebrow mono">Test Development · Automation Engineering · AI Evaluation</p>
+        <h1>秦宇 <span>/ Qin Yu</span></h1>
+        <p class="hero-desc">
+          2026 届软件工程本科，现任职于 <strong>珠海诚锋科技（AOI 设备测试开发）</strong>。聚焦 <strong>自动化测试工程</strong>、<strong>AI 应用与大模型评测</strong> 及 <strong>半导体 / AOI 设备上位机软件测试</strong>，致力于把重复手工验证沉淀为稳定、可诊断、可复用的工程资产。
+        </p>
+        <div class="path-grid">
+          <div>
+            <div class="path-step-k mono">01 / FOUNDATION</div>
+            <div class="path-step-v">业务功能测试 · JMeter 性能压测 · 接口自动化</div>
+          </div>
+          <div>
+            <div class="path-step-k mono">02 / CURRENT</div>
+            <div class="path-step-v">AOI 光学检测上位机测试 · 自动化体系建设</div>
+          </div>
+          <div>
+            <div class="path-step-k mono">03 / NEXT</div>
+            <div class="path-step-v">AI 应用与 Agent 评测 · 可复用测试工程</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-head">
+          <h2>核心方向</h2>
+          <span class="section-label mono">FOCUS AREAS</span>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-meta mono"><span>01 / AUTOMATION</span><span>Pytest · Playwright · Postman</span></div>
+            <h3>分层自动化与稳定性治理</h3>
+            <p>面向 API、UI 与设备集成场景构建分层测试结构；坚持显式等待优于固定延时、环境与测试数据隔离、失败自动留存日志与截图，以及克制的安全重试边界。</p>
+          </article>
+          <article class="card">
+            <div class="card-meta mono"><span>02 / AI EVALUATION</span><span>ChatBI · Text-to-SQL · LLM</span></div>
+            <h3>AI 应用与大模型评测</h3>
+            <p>具备企业 AI 平台 POC、ChatBI 与 Text-to-SQL 质量保障经验；系统推进面向 Agent 的任务集、轨迹分析、工具调用正确性与回归评测基线。</p>
+          </article>
+          <article class="card">
+            <div class="card-meta mono"><span>03 / SEMI &amp; AOI</span><span>Wafer · ShotMark · EFEM/EAP</span></div>
+            <h3>半导体与 AOI 设备软件测试</h3>
+            <p>覆盖上位机核心检测链路、模板与点位配置、灰度/增益及结果一致性验证，持续深化 EFEM、EAP、SEMI、PLC 状态机与通信异常恢复测试。</p>
+          </article>
+          <article class="card">
+            <div class="card-meta mono"><span>04 / WORKFLOW</span><span>Local-First · MCP · KB</span></div>
+            <h3>跨助手知识库与 AI 协同工作流</h3>
+            <p>维护结构化个人上下文库与设备隔离规范，将 AI 编程工具用于真实提效与独立审查，坚持可解释、可验证、可维护的工程代码底线。</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-head">
+          <h2>实践经历</h2>
+          <span class="section-label mono">EXPERIENCE</span>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-head">
+              <h3 class="tl-title">珠海诚锋科技 · AOI 设备测试开发<span class="badge-ok mono">在职</span></h3>
+              <span class="tl-date mono">2026.09 – 至今</span>
+            </div>
+            <ul>
+              <li>负责 AOI 光学检测主产品上位机软件测试，覆盖 Wafer / Die 检测流程、ShotMark 模板与点位配置及检测结果展示核心链路。</li>
+              <li>建立“前置条件 → 主流程 → 异常流程 → 数据一致性 → 恢复能力”测试分析框架，推进主产品自动化测试体系与失败现场留痕建设。</li>
+            </ul>
+          </div>
+          <div class="tl-item">
+            <div class="tl-head">
+              <h3 class="tl-title">深圳长川科技 / 长川半导体 · 软件测试助理工程师</h3>
+              <span class="tl-date mono">2026.07 – 2026.09</span>
+            </div>
+            <ul>
+              <li>负责半导体设备上位机软件功能测试、稳定性验证与配置校验，编写辅助脚本减少重复核对耗时。</li>
+            </ul>
+          </div>
+          <div class="tl-item">
+            <div class="tl-head">
+              <h3 class="tl-title">北京零壹视界科技有限公司 · AI 测试工程师（实习）</h3>
+              <span class="tl-date mono">2025.09 – 2026.06</span>
+            </div>
+            <ul>
+              <li>参与企业 AI 平台 POC、ChatBI、Text-to-SQL 与低代码平台测试，累计验证 500+ Text-to-SQL 查询并定位 20+ 缺陷。</li>
+              <li>使用 Postman、Python、SQL 参与维护 50+ API 自动化场景（覆盖率约 85%），配合 CI 将回归耗时由约 3 天缩短至 1.5 小时。</li>
+            </ul>
+          </div>
+          <div class="tl-item">
+            <div class="tl-head">
+              <h3 class="tl-title">湖南展通佳创能源 · 软件测试（实习）</h3>
+              <span class="tl-date mono">2025.05 – 2025.08</span>
+            </div>
+            <ul>
+              <li>负责燃气业务系统功能测试（400+ 用例，80+ 缺陷跟踪）及 JMeter 100 线程并发性能压测，协助推动 TPS 提升约 35%、P95 降至 1.6s。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-head">
+          <h2>技术栈与能力分层</h2>
+          <span class="section-label mono">SKILL MATRIX</span>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-meta mono"><span>项目实际使用</span><span>HANDS-ON</span></div>
+            <div class="tags">
+              <span class="tag mono">Python</span><span class="tag mono">SQL</span><span class="tag mono">Pytest</span>
+              <span class="tag mono">Playwright</span><span class="tag mono">Selenium</span><span class="tag mono">Appium</span>
+              <span class="tag mono">Postman</span><span class="tag mono">JMeter</span><span class="tag mono">Git</span>
+              <span class="tag">接口 / UI 自动化</span><span class="tag">ChatBI / Text-to-SQL 测试</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-meta mono"><span>系统深化方向</span><span>DEEPENING</span></div>
+            <ul class="clean-list">
+              <li><strong>Python 工程化</strong>：模块拆分、异常处理、日志、配置与类型提示</li>
+              <li><strong>自动化可靠性</strong>：显式等待、幂等隔离、失败诊断与环境治理</li>
+              <li><strong>AI / Agent 评测</strong>：任务集、轨迹分析、工具调用校验与回归基线</li>
+              <li><strong>工业设备通信</strong>：AOI 状态机、EFEM / EAP / SEMI / PLC 异常恢复</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-head">
+          <h2>测试工程原则</h2>
+          <span class="section-label mono">PRINCIPLES</span>
+        </div>
+        <pre class="principles mono">01. Explicit waits over fixed sleeps; diagnosable failures over silent retries.
+02. Every test case must be isolated, reproducible, and traceable to version &amp; data.
+03. Separate verified facts from assumptions — especially in equipment &amp; AI systems.
+04. Use AI tools for leverage, never as a black box you cannot debug or maintain.</pre>
+      </div>
+
+      <footer class="no-print">
+        <span>© 2026 秦宇 (Qin Yu) · 湖南涉外经济学院 软件工程本科</span>
+        <span class="mono"><a href="https://github.com/yuyuyu6631" target="_blank" rel="noopener">github.com/yuyuyu6631</a></span>
+      </footer>
+    </section>
+
+    <!-- RESUME VIEW -->
+    <section id="view-resume" class="view">
+      <div class="resume-toolbar no-print">
+        <div class="nav-actions">
+          <span style="font-size:12px;color:var(--muted)">投递侧重：</span>
+          <button type="button" class="btn btn-primary focus-btn" data-focus="general">综合版</button>
+          <button type="button" class="btn focus-btn" data-focus="ai">偏 AI 测试与评测</button>
+          <button type="button" class="btn focus-btn" data-focus="aoi">偏设备软件与自动化</button>
+        </div>
+        <button type="button" class="btn btn-primary" id="printBtn">打印 / 导出 PDF</button>
+      </div>
+
+      <article class="resume-sheet">
+        <header class="resume-header">
+          <div>
+            <h1>秦宇</h1>
+            <p class="resume-role" id="resumeRole">求职意向：测试开发工程师 / AI 测试工程师 / 自动化测试工程师</p>
+          </div>
+          <div class="resume-meta mono">
+            <div>当前状态：在职 · 珠海诚锋科技 ｜ 2026 届软件工程本科</div>
+            <div>GitHub: github.com/yuyuyu6631 ｜ 主页: yuyuyu6631.github.io</div>
+            <div>意向城市：珠海 / 深圳 / 广州</div>
+          </div>
+        </header>
+
+        <div class="resume-sec">
+          <h2>个人简介</h2>
+          <p id="resumeSummary">2026 届软件工程本科毕业生，具备企业 AI 平台（ChatBI / Text-to-SQL）、接口自动化与性能压测，以及半导体 / AOI 光学检测设备上位机软件测试实践经历。擅长将重复手工验证沉淀为分层自动化脚本、结构化测试框架与可追溯质量资产；善用 AI 编程工具提升脚本开发与分析效率，持续深化 Python 工程化、自动化可靠性设计及 AI / Agent 评测体系能力。</p>
+        </div>
+
+        <div class="resume-sec">
+          <h2>技术能力</h2>
+          <ul>
+            <li><strong>编程与数据：</strong>Python、SQL（自动化脚本编写、数据核对与提效实践；持续强化模块化、异常处理、日志与类型提示规范）。</li>
+            <li><strong>测试与自动化：</strong>Pytest、Playwright、Selenium、Appium、Postman、JMeter；熟悉接口自动化、UI 自动化、性能压测与 CI 回归配合。</li>
+            <li><strong>AI 应用测试：</strong>具备企业 AI 平台 POC、ChatBI 与 Text-to-SQL 功能及边界测试经验；持续构建 Agent 任务集、轨迹分析与回归评测能力。</li>
+            <li><strong>设备软件测试：</strong>熟悉 AOI 光学检测上位机核心检测链路（Wafer / ShotMark / 模板与点位设置 / 检测结果一致性），持续深化 EFEM / EAP / SEMI / PLC 通信测试。</li>
+          </ul>
+        </div>
+
+        <div class="resume-sec">
+          <h2>工作与实习经历</h2>
+          <div id="expList">
+            <div class="resume-exp" data-exp="aoi">
+              <div class="tl-head">
+                <strong>珠海诚锋科技 ｜ AOI 设备测试开发</strong>
+                <span class="tl-date mono">2026.09 – 至今（在职）</span>
+              </div>
+              <ul>
+                <li>负责 AOI 光学检测主产品上位机软件测试，覆盖 Wafer / Die 检测、ShotMark 模板选择与绘制、点位配置、灰度/增益参数及检测结果展示核心流程。</li>
+                <li>建立“前置条件 → 主流程 → 异常流程（缺模板、点位越界、图像缺失、通信中断、超时、重复操作）→ 数据一致性 → 恢复能力”测试分析框架。</li>
+                <li>推进主产品自动化测试体系建设，落实显式等待、数据环境隔离与失败现场留痕（日志/截图/上下文），降低高频手工回归成本。</li>
+                <li>围绕上位机与设备控制软件交互链路，持续梳理 EFEM、EAP、SEMI、PLC 状态迁移、报警互锁与通信异常恢复测试要点。</li>
+              </ul>
+            </div>
+
+            <div class="resume-exp" data-exp="semi">
+              <div class="tl-head">
+                <strong>深圳长川科技 / 长川半导体 ｜ 软件测试助理工程师</strong>
+                <span class="tl-date mono">2026.07 – 2026.09</span>
+              </div>
+              <ul>
+                <li>负责半导体设备上位机软件日常功能测试、长时间稳定性验证与配置项校验，遵循规范化设备软件测试与缺陷跟踪验证流程。</li>
+                <li>针对高频重复的配置核对与测试准备环节编写辅助脚本，降低人工逐项比对耗时与漏检风险。</li>
+              </ul>
+            </div>
+
+            <div class="resume-exp" data-exp="ai">
+              <div class="tl-head">
+                <strong>北京零壹视界科技有限公司 ｜ AI 测试工程师（实习）</strong>
+                <span class="tl-date mono">2025.09 – 2026.06</span>
+              </div>
+              <ul>
+                <li>参与企业 AI 平台 POC、ChatBI、Text-to-SQL 与低代码平台测试，覆盖自然语言转 SQL 语义准确性、复杂查询边界与结果一致性验证，累计验证 500+ 查询并定位推动修复 20+ 缺陷。</li>
+                <li>结合 Postman、Python、SQL 与 JMeter 参与构建并维护 50+ API 自动化测试场景（覆盖率约 85%），配合持续集成将单轮回归耗时由约 3 天缩短至 1.5 小时。</li>
+              </ul>
+            </div>
+
+            <div class="resume-exp" data-exp="perf">
+              <div class="tl-head">
+                <strong>湖南展通佳创能源 ｜ 软件测试（实习）</strong>
+                <span class="tl-date mono">2025.05 – 2025.08</span>
+              </div>
+              <ul>
+                <li>负责燃气业务系统核心模块功能测试，完成需求拆解、测试用例设计与缺陷跟踪，累计执行 400+ 用例并提交跟踪 80+ 缺陷。</li>
+                <li>基于 JMeter 搭建 100 线程并发性能压测场景，协助定位系统响应瓶颈并验证调优结果，推动 TPS 提升约 35%，P95 响应时间由约 2.8s 降至 1.6s。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="resume-sec">
+          <h2>工程沉淀与个人实践</h2>
+          <ul>
+            <li><strong>分层自动化可靠性规范：</strong>梳理单元/组件、API、UI、设备集成与风险回归五层测试职责，明确显式等待、用例独立性、失败留痕与可追溯执行报告标准。</li>
+            <li><strong>跨 AI 助手个人知识库与工作流体系：</strong>基于 GitHub 维护结构化个人上下文与技术文档体系，明确隐私与设备隔离边界，结合本地工具与自动化工作流沉淀可迁移的测试方法。</li>
+          </ul>
+        </div>
+
+        <div class="resume-sec" style="margin-bottom:0">
+          <h2>教育背景</h2>
+          <div class="tl-head">
+            <span><strong>湖南涉外经济学院</strong> ｜ 软件工程（本科）</span>
+            <span class="tl-date mono">2022.09 – 2026.06</span>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const savedTheme = localStorage.getItem('qy-theme');
+      root.setAttribute('data-theme', savedTheme || (prefersDark ? 'dark' : 'light'));
+
+      document.getElementById('themeBtn').addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('qy-theme', next);
+      });
+
+      const viewBtns = document.querySelectorAll('[data-view]');
+      const views = {
+        home: document.getElementById('view-home'),
+        resume: document.getElementById('view-resume')
+      };
+      function showView(name) {
+        Object.keys(views).forEach(k => views[k].classList.toggle('active', k === name));
+        viewBtns.forEach(b => b.classList.toggle('btn-primary', b.dataset.view === name));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      viewBtns.forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
+
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+      const modes = {
+        general: {
+          role: '求职意向：测试开发工程师 / AI 测试工程师 / 自动化测试工程师',
+          summary: '2026 届软件工程本科毕业生，具备企业 AI 平台（ChatBI / Text-to-SQL）、接口自动化与性能压测，以及半导体 / AOI 光学检测设备上位机软件测试实践经历。擅长将重复手工验证沉淀为分层自动化脚本、结构化测试框架与可追溯质量资产；善用 AI 编程工具提升脚本开发与分析效率，持续深化 Python 工程化、自动化可靠性设计及 AI / Agent 评测体系能力。',
+          order: ['aoi', 'semi', 'ai', 'perf']
+        },
+        ai: {
+          role: '求职意向：AI 测试工程师 / 大模型与智能体评测工程师 / 测试开发工程师',
+          summary: '2026 届软件工程本科毕业生，具备企业 AI 平台 POC、ChatBI 与 Text-to-SQL 质量保障经验，熟悉接口自动化（Python / Pytest / Postman）与性能压测（JMeter）。擅长从真实业务边界拆解模型输出稳定性与数据一致性问题，并持续构建面向 AI / Agent 的任务集、轨迹分析与自动化回归评测能力。',
+          order: ['ai', 'aoi', 'semi', 'perf']
+        },
+        aoi: {
+          role: '求职意向：设备软件测试开发工程师 / 自动化测试工程师',
+          summary: '2026 届软件工程本科毕业生，拥有 AOI 光学检测与半导体设备上位机软件测试实践经验，熟悉 Wafer / ShotMark 模板配置、检测主流程、异常恢复及界面/日志/设备反馈一致性校验。注重将重复测试转化为可维护的自动化测试资产，并持续深化 EFEM / EAP / SEMI / PLC 交互测试能力。',
+          order: ['aoi', 'semi', 'perf', 'ai']
+        }
+      };
+
+      const focusBtns = document.querySelectorAll('.focus-btn');
+      const roleEl = document.getElementById('resumeRole');
+      const summaryEl = document.getElementById('resumeSummary');
+      const expList = document.getElementById('expList');
+      focusBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cfg = modes[btn.dataset.focus];
+          roleEl.textContent = cfg.role;
+          summaryEl.textContent = cfg.summary;
+          cfg.order.forEach(k => {
+            const node = expList.querySelector(`[data-exp="${k}"]`);
+            if (node) expList.appendChild(node);
+          });
+          focusBtns.forEach(b => b.classList.toggle('btn-primary', b === btn));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

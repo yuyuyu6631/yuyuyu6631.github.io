@@ -4,525 +4,1868 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>秦宇 (Qin Yu)｜Test Development &amp; AI Evaluation</title>
-  <meta name="description" content="秦宇个人主页与在线简历，聚焦测试开发、自动化测试工程、AI 应用与大模型评测、半导体及 AOI 设备上位机软件测试。" />
+  <meta name="description" content="秦宇个人主页与在线 A4 简历，聚焦自动化测试工程、AI 应用与大模型评测、半导体及 AOI 设备上位机软件测试。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --accent: #0f766e;
-      --accent-fg: #ffffff;
-      --tag-bg: #f1f5f9;
-      --ok: #059669;
-      --code-bg: #f1f5f9;
-      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --bg: #F5F3EE;
+      --surface: #FCFBF8;
+      --surface-elev: #FFFFFF;
+      --surface-muted: #ECE8DF;
+      --text: #18181B;
+      --muted: #52525B;
+      --subtle: #71717A;
+      --border: rgba(28, 25, 23, 0.09);
+      --border-strong: rgba(28, 25, 23, 0.16);
+      --accent: #0D6E6E;
+      --accent-soft: rgba(13, 110, 110, 0.09);
+      --accent-fg: #FCFBF8;
+      --amber: #B45309;
+      --amber-soft: rgba(180, 83, 9, 0.09);
+      --ok: #047857;
+      --ok-soft: rgba(4, 120, 87, 0.10);
+      --glow-1: rgba(13, 110, 110, 0.065);
+      --glow-2: rgba(180, 83, 9, 0.035);
+      --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.04), 0 12px 28px -16px rgba(24, 24, 27, 0.10);
+      --shadow-hover: 0 2px 6px rgba(24, 24, 27, 0.05), 0 18px 36px -18px rgba(24, 24, 27, 0.14);
+      --shadow-paper: 0 2px 6px rgba(24, 24, 27, 0.05), 0 28px 60px -24px rgba(24, 24, 27, 0.18);
+      --nav-bg: rgba(245, 243, 238, 0.84);
+      --noise-opacity: 0.025;
+      --font-sans: "Plus Jakarta Sans", "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      --font-serif-sc: "Noto Serif SC", "Noto Serif CJK SC", Georgia, "Songti SC", serif;
+      --font-serif-en: "Instrument Serif", Georgia, serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
+
     [data-theme="dark"] {
-      --bg: #0d1117;
-      --surface: #161b22;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --border: #30363d;
-      --accent: #2dd4bf;
-      --accent-fg: #042f2e;
-      --tag-bg: #21262d;
-      --ok: #34d399;
-      --code-bg: #0d1117;
-      --shadow: none;
+      --bg: #0E1114;
+      --surface: #151A1F;
+      --surface-elev: #1A2027;
+      --surface-muted: #1E252D;
+      --text: #F4F4F5;
+      --muted: #A1A1AA;
+      --subtle: #71717A;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --accent: #2DD4BF;
+      --accent-soft: rgba(45, 212, 191, 0.11);
+      --accent-fg: #042F2E;
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --ok: #34D399;
+      --ok-soft: rgba(52, 211, 153, 0.12);
+      --glow-1: rgba(45, 212, 191, 0.06);
+      --glow-2: rgba(245, 158, 11, 0.03);
+      --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 10px 28px -18px rgba(0, 0, 0, 0.65);
+      --shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 36px -18px rgba(0, 0, 0, 0.78);
+      --shadow-paper: 0 24px 64px -20px rgba(0, 0, 0, 0.75);
+      --nav-bg: rgba(14, 17, 20, 0.82);
+      --noise-opacity: 0.03;
     }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      background: var(--bg);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.75;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, var(--glow-1), transparent 70%),
+        radial-gradient(ellipse 50% 35% at 88% 12%, var(--glow-2), transparent 65%);
+      background-repeat: no-repeat;
       color: var(--text);
-      font-size: 14px;
-      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      position: relative;
+      min-height: 100vh;
     }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: var(--noise-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
     .mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
     }
-    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 28px;
+      position: relative;
+      z-index: 1;
+    }
 
-    /* Top Nav */
+    /* Navigation */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: var(--bg);
+      z-index: 40;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      min-height: 56px;
-      flex-wrap: wrap;
-      padding: 8px 0;
+      gap: 16px;
+      height: 62px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--text); }
-    .monogram {
-      width: 28px; height: 28px; border-radius: 6px;
-      background: var(--accent); color: var(--accent-fg);
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 12px; font-weight: 700; letter-spacing: -0.02em;
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 14.5px;
+      letter-spacing: -0.01em;
+      flex-shrink: 0;
     }
-    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .btn {
+    .brand svg { color: var(--accent); flex-shrink: 0; }
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--subtle);
+      font-weight: 400;
+    }
+    .nav-center {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.18s var(--ease-out);
+      white-space: nowrap;
+    }
+    .nav-link:hover { color: var(--text); }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .seg-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+    }
+    .seg-btn {
       appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 4px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.18s var(--ease-out), color 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out);
+      white-space: nowrap;
+    }
+    .seg-btn.active {
+      background: var(--surface-elev);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+    .icon-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--text);
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 500;
+      color: var(--muted);
       cursor: pointer;
-      transition: border-color 0.15s, opacity 0.15s;
+      transition: border-color 0.18s, color 0.18s;
+      flex-shrink: 0;
     }
-    .btn:hover { border-color: var(--accent); }
-    .btn-primary {
-      background: var(--accent);
-      color: var(--accent-fg);
-      border-color: var(--accent);
+    .icon-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .gh-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 8px;
+      transition: color 0.18s, background 0.18s;
+      white-space: nowrap;
     }
-    .btn-primary:hover { opacity: 0.9; }
+    .gh-link:hover { color: var(--text); background: var(--surface-muted); }
 
-    /* Sections */
-    main { padding: 36px 0 56px; }
+    /* Views */
+    main { padding-bottom: 84px; }
     .view { display: none; }
     .view.active { display: block; }
-    .section { margin-top: 40px; }
-    .section-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
     }
-    .section-head h2 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
-    .section-label { font-size: 12px; color: var(--muted); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
 
     /* Hero */
-    .hero { padding-bottom: 28px; border-bottom: 1px solid var(--border); }
-    .eyebrow { font-size: 12px; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 8px; font-weight: 600; }
-    .hero h1 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 38px); line-height: 1.2; letter-spacing: -0.02em; }
-    .hero h1 span { color: var(--muted); font-weight: 400; font-size: 0.72em; }
-    .hero-desc { margin: 0; max-width: 680px; color: var(--muted); font-size: 15px; }
-    .hero-desc strong { color: var(--text); font-weight: 600; }
-    .path-grid {
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      font-size: 13px;
+    .hero {
+      padding: 64px 0 56px;
+      border-bottom: 1px solid var(--border);
     }
-    .path-step-k { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-    .path-step-v { font-weight: 600; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 18px;
+    }
+    .hero-title {
+      margin: 0 0 18px;
+      font-family: var(--font-serif-sc);
+      font-size: clamp(44px, 5.8vw, 68px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+    .hero-title-en {
+      display: inline-block;
+      font-family: var(--font-serif-en);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 0.92em;
+      color: var(--muted);
+      margin-left: 14px;
+      letter-spacing: 0;
+    }
+    .hero-rule {
+      width: 112px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--amber), var(--accent));
+      margin: 0 0 22px;
+      border-radius: 1px;
+    }
+    .hero-lead {
+      margin: 0 0 30px;
+      font-size: 15.5px;
+      line-height: 1.82;
+      color: var(--muted);
+      max-width: 560px;
+    }
+    .hero-lead strong { color: var(--text); font-weight: 600; }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.16s var(--ease-out), border-color 0.16s, background 0.16s, box-shadow 0.16s;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+      box-shadow: 0 6px 18px -10px var(--accent);
+    }
+    .btn-primary:hover { opacity: 0.94; border-color: var(--accent); }
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 8px;
+    }
+    .btn-ghost:hover { color: var(--text); border-color: transparent; transform: none; }
 
-    /* Cards & Grids */
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; }
-    .card {
+    /* Hero Right Instrument Card */
+    .instrument-card {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 20px 16px;
+      box-shadow: var(--shadow-card);
+      transition: box-shadow 0.25s var(--ease-out), border-color 0.25s;
+    }
+    .instrument-card:hover {
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-strong);
+    }
+    .inst-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--subtle);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .inst-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    .ring-cw { transform-origin: 180px 132px; animation: spinSlow 52s linear infinite; }
+    .ring-ccw { transform-origin: 180px 132px; animation: spinRev 68s linear infinite; }
+    .pipeline-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--subtle);
+      letter-spacing: 0.06em;
+    }
+    .pipe-step {
+      padding: 2px 6px;
+      border-radius: 4px;
+      transition: color 0.2s, background 0.2s;
+      cursor: default;
+    }
+    .instrument-card:hover .pipe-step:nth-child(odd) { color: var(--accent); background: var(--accent-soft); }
+    .pipe-step.is-active { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+
+    /* Hero 4-Metric Strip */
+    .metrics-strip {
+      margin-top: 48px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: clamp(22px, 2.5vw, 28px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .metric-val .unit { color: var(--accent); font-size: 0.72em; margin-left: 2px; }
+    .metric-label {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Editorial Sections */
+    .section {
+      padding: 76px 0 0;
+    }
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 32px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .section-title {
+      margin: 0;
+      font-family: var(--font-serif-sc);
+      font-size: clamp(24px, 3vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .section-note {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 420px;
+      text-align: right;
+    }
+
+    /* Focus Areas 2x2 */
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .focus-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out), border-color 0.22s;
+    }
+    .focus-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-strong);
+    }
+    .fc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .fc-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--amber);
+    }
+    .fc-icon { color: var(--accent); opacity: 0.9; }
+    .fc-card-amber .fc-icon { color: var(--amber); }
+    .fc-card-ok .fc-num { color: var(--ok); }
+    .fc-card-ok .fc-icon { color: var(--ok); }
+    .fc-card-neutral .fc-num { color: var(--subtle); }
+    .fc-card-neutral .fc-icon { color: var(--muted); }
+    .focus-card h3 {
+      margin: 0 0 8px;
+      font-size: 17.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .focus-card p {
+      margin: 0;
+      font-size: 13.8px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+    .fc-meta {
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--subtle);
+      letter-spacing: 0.04em;
+    }
+
+    /* Experience Asymmetric Split */
+    .exp-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+      gap: 48px;
+      align-items: start;
+    }
+    .exp-sidebar {
+      position: sticky;
+      top: 86px;
+    }
+    .exp-sidebar p {
+      margin: 10px 0 20px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .filter-btn {
+      appearance: none;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 12px;
       border-radius: 8px;
-      padding: 20px;
-      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.16s, color 0.16s, border-color 0.16s;
     }
-    .card-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
-    .card h3 { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
-    .card p { margin: 0; font-size: 13px; color: var(--muted); }
+    .filter-btn:hover { background: var(--surface-muted); color: var(--text); }
+    .filter-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+      font-weight: 600;
+      box-shadow: var(--shadow-card);
+    }
+    .filter-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--subtle);
+    }
 
-    /* Timeline */
-    .timeline { border-left: 1px solid var(--border); padding-left: 20px; margin-left: 4px; display: flex; flex-direction: column; gap: 20px; }
-    .tl-item { padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .timeline {
+      border-left: 1px solid var(--border-strong);
+      padding-left: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .tl-item {
+      position: relative;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
     .tl-item:last-child { padding-bottom: 0; border-bottom: none; }
-    .tl-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
-    .tl-title { font-size: 15px; font-weight: 600; margin: 0; }
-    .badge-ok {
-      display: inline-block; font-size: 12px; padding: 1px 7px; border-radius: 4px;
-      border: 1px solid var(--border); color: var(--ok); margin-left: 8px; vertical-align: middle;
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -33px;
+      top: 7px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--surface-elev);
+      border: 2px solid var(--accent);
     }
-    .tl-date { font-size: 12px; color: var(--muted); }
-    .tl-item ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
-    .tl-item li { margin-bottom: 4px; }
+    .tl-item.is-current::before {
+      background: var(--ok);
+      border-color: var(--ok);
+      box-shadow: 0 0 0 4px var(--ok-soft);
+    }
+    .tl-item.hidden { display: none; }
+    .tl-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .tl-company {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .tl-date {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--subtle);
+    }
+    .tl-role {
+      font-size: 13.5px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 4px;
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+    .tl-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.8px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .tl-list li { margin-bottom: 6px; }
+    .tl-list strong { color: var(--text); font-weight: 600; }
+    .tl-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .metric-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: var(--surface-muted);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
 
-    /* Tags & Code */
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag {
-      font-size: 12px; padding: 4px 10px; border-radius: 5px;
-      border: 1px solid var(--border); background: var(--tag-bg); color: var(--text);
+    /* Skill Architecture */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
     }
-    .clean-list { margin: 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
-    .clean-list li { margin-bottom: 6px; }
-    .clean-list strong { color: var(--text); }
-    pre.principles {
-      margin: 0; padding: 16px; border-radius: 8px;
-      background: var(--code-bg); border: 1px solid var(--border);
-      overflow-x: auto; font-size: 12px; line-height: 1.75; color: var(--text);
+    .skill-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+    }
+    .sp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .sp-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+    }
+    .sp-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--ok);
+    }
+    .sp-tag.deep { color: var(--accent); }
+    .skill-row {
+      display: grid;
+      grid-template-columns: 118px minmax(0, 1fr);
+      gap: 12px;
+      align-items: baseline;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .skill-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .skill-row:first-of-type { padding-top: 0; }
+    .skill-layer {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--subtle);
+      letter-spacing: 0.04em;
+    }
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .s-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: var(--surface-muted);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .s-tag.accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(13, 110, 110, 0.2);
+    }
+    .s-tag.amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: rgba(180, 83, 9, 0.22);
+    }
+    .track-item {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .track-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .track-item:first-of-type { padding-top: 0; }
+    .track-num {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+      padding-top: 2px;
+    }
+    .track-item h4 {
+      margin: 0 0 2px;
+      font-size: 13.8px;
+      font-weight: 700;
+    }
+    .track-item p {
+      margin: 0;
+      font-size: 12.8px;
+      color: var(--muted);
+      line-height: 1.65;
     }
 
-    /* Resume Sheet */
-    .resume-toolbar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      margin-bottom: 16px; padding: 12px 16px; border-radius: 8px;
-      background: var(--surface); border: 1px solid var(--border);
+    /* Interactive 5-Step Methodology */
+    .method-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
     }
-    .resume-sheet {
-      max-width: 820px; margin: 0 auto; padding: 36px 40px;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    .m-tab {
+      appearance: none;
+      text-align: left;
+      padding: 14px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: border-color 0.18s, background 0.18s, transform 0.18s var(--ease-out);
     }
-    .resume-header {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;
-      padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
+    .m-tab:hover { border-color: var(--border-strong); color: var(--text); }
+    .m-tab.active {
+      background: var(--surface-elev);
+      border-color: var(--accent);
+      color: var(--text);
+      box-shadow: var(--shadow-card);
     }
-    .resume-header h1 { margin: 0; font-size: 26px; letter-spacing: -0.02em; }
-    .resume-role { margin: 4px 0 0; color: var(--accent); font-weight: 600; font-size: 14px; }
-    .resume-meta { font-size: 12px; color: var(--muted); text-align: right; line-height: 1.7; }
-    .resume-sec { margin-bottom: 20px; }
-    .resume-sec h2 {
-      margin: 0 0 10px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em;
-      color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 4px;
+    .m-tab-num {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--subtle);
+      margin-bottom: 4px;
     }
-    .resume-sec p, .resume-sec li { font-size: 13px; }
-    .resume-sec ul { margin: 6px 0 0; padding-left: 18px; }
-    .resume-exp { margin-bottom: 14px; }
-    .resume-exp:last-child { margin-bottom: 0; }
+    .m-tab.active .m-tab-num { color: var(--accent); }
+    .m-tab-name {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .method-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+    .mp-col h4 {
+      margin: 0 0 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .mp-col.warn h4 { color: var(--amber); }
+    .mp-col.ok h4 { color: var(--ok); }
+    .mp-col p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
 
+    /* Engineering Principles */
+    .principles-list {
+      margin-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+    .p-row {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr);
+      gap: 16px;
+      align-items: baseline;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .p-idx {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--amber);
+    }
+    .p-en {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      color: var(--text);
+      font-weight: 500;
+    }
+    .p-zh {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Footer */
     footer {
-      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
-      font-size: 12px; color: var(--muted);
+      margin-top: 76px;
+      padding: 28px 0 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--subtle);
+    }
+    footer a:hover { color: var(--accent); }
+
+    /* ============================================================ */
+    /* RESUME VIEW (Publication-grade A4 Paper Sheet)               */
+    /* ============================================================ */
+    .resume-wrap { padding-top: 36px; }
+    .resume-controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .rc-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .rc-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .rc-label {
+      font-size: 12px;
+      color: var(--subtle);
+      font-weight: 500;
+      margin-right: 4px;
+    }
+    .focus-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .focus-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+    }
+    .contact-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .c-input {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-family: inherit;
+      width: 185px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .c-input:focus { border-color: var(--accent); }
+    .c-hint {
+      font-size: 11.5px;
+      color: var(--subtle);
+      margin-left: auto;
     }
 
-    @media (max-width: 640px) {
-      .resume-sheet { padding: 22px 18px; }
-      .resume-meta { text-align: left; }
+    /* Always realistic crisp white A4 paper on screen */
+    .a4-paper {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      color: #18181B;
+      border-radius: 6px;
+      padding: 46px 52px;
+      box-shadow: var(--shadow-paper);
+      border: 1px solid rgba(28, 25, 23, 0.08);
+      line-height: 1.62;
     }
+    .a4-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #0D6E6E;
+      margin-bottom: 22px;
+    }
+    .a4-name {
+      margin: 0;
+      font-family: var(--font-serif-sc);
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #18181B;
+      line-height: 1.15;
+    }
+    .a4-role {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #0D6E6E;
+    }
+    .a4-contact {
+      text-align: right;
+      font-size: 12px;
+      color: #52525B;
+      line-height: 1.75;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .a4-sec {
+      margin-bottom: 18px;
+      break-inside: avoid;
+    }
+    .a4-sec:last-child { margin-bottom: 0; }
+    .a4-sec-title {
+      margin: 0 0 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #0D6E6E;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #E4E4E7;
+      break-after: avoid;
+    }
+    .a4-paper p {
+      margin: 0;
+      font-size: 12.8px;
+      color: #27272A;
+    }
+    .a4-paper ul {
+      margin: 4px 0 0;
+      padding-left: 16px;
+      font-size: 12.6px;
+      color: #27272A;
+    }
+    .a4-paper li { margin-bottom: 4px; }
+    .a4-paper li strong { color: #18181B; font-weight: 600; }
+    .a4-exp {
+      margin-bottom: 13px;
+      break-inside: avoid;
+    }
+    .a4-exp:last-child { margin-bottom: 0; }
+    .a4-exp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 3px;
+    }
+    .a4-exp-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #18181B;
+    }
+    .a4-exp-title span {
+      font-weight: 500;
+      color: #52525B;
+    }
+    .a4-exp-date {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #52525B;
+      white-space: nowrap;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+      .exp-layout { grid-template-columns: 1fr; gap: 24px; }
+      .exp-sidebar { position: static; }
+      .filter-group { flex-direction: row; flex-wrap: wrap; }
+      .method-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .method-panel { grid-template-columns: 1fr; gap: 18px; }
+      .nav-center { display: none; }
+    }
+    @media (max-width: 680px) {
+      .container { padding: 0 18px; }
+      .topbar-inner { height: 56px; gap: 8px; }
+      .brand-sub, .gh-link { display: none; }
+      .hero { padding: 40px 0 36px; }
+      .hero-title-en { display: block; margin-left: 0; margin-top: 2px; font-size: 0.72em; }
+      .metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 32px; }
+      .focus-grid, .skills-grid { grid-template-columns: 1fr; }
+      .section { padding-top: 52px; }
+      .section-header { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .section-note { text-align: left; }
+      .skill-row { grid-template-columns: 1fr; gap: 6px; }
+      .a4-paper { padding: 26px 20px; }
+      .a4-head { flex-direction: column; align-items: flex-start; }
+      .a4-contact { text-align: left; }
+      .a4-exp-head { flex-direction: column; gap: 2px; }
+      .c-hint { margin-left: 0; width: 100%; }
+      .c-input { width: calc(50% - 4px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .ring-cw, .ring-ccw { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+
     @media print {
-      body { background: #ffffff !important; color: #111827 !important; }
+      body { background: #FFFFFF !important; background-image: none !important; }
+      body::before { display: none !important; }
       .no-print { display: none !important; }
       .view { display: none !important; }
       #view-resume { display: block !important; }
       main { padding: 0 !important; }
       .container { max-width: 100% !important; padding: 0 !important; }
-      .resume-sheet { border: none !important; padding: 0 !important; max-width: 100% !important; background: #ffffff !important; }
-      .resume-sheet * { color: #111827 !important; border-color: #d1d5db !important; background: transparent !important; }
-      @page { size: A4; margin: 14mm 15mm; }
+      .resume-wrap { padding-top: 0 !important; }
+      .a4-paper {
+        max-width: 100% !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
+      }
+      @page { size: A4; margin: 13mm 14mm; }
     }
   </style>
 </head>
 <body>
+
+  <!-- Top Navigation -->
   <header class="topbar no-print">
     <div class="container topbar-inner">
-      <div class="brand">
-        <span class="monogram">QY</span>
-        <span>秦宇 · Qin Yu</span>
-      </div>
-      <div class="nav-actions">
-        <button type="button" class="btn btn-primary" data-view="home">个人主页</button>
-        <button type="button" class="btn" data-view="resume">在线简历（A4）</button>
-        <a class="btn" href="https://github.com/yuyuyu6631" target="_blank" rel="noopener">GitHub</a>
-        <button type="button" class="btn" id="themeBtn" aria-label="切换明暗主题">切换主题</button>
+      <a href="#top" class="brand" id="brandHome">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+          <line x1="12" y1="1.5" x2="12" y2="5.5" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="12" y1="18.5" x2="12" y2="22.5" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="1.5" y1="12" x2="5.5" y2="12" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="18.5" y1="12" x2="22.5" y2="12" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <span>秦宇</span>
+        <span class="brand-sub">QY · QA</span>
+      </a>
+
+      <nav class="nav-center" aria-label="页内导航">
+        <a href="#focus" class="nav-link" data-anchor="focus">核心方向</a>
+        <a href="#experience" class="nav-link" data-anchor="experience">经历</a>
+        <a href="#skills" class="nav-link" data-anchor="skills">技术栈</a>
+        <a href="#methodology" class="nav-link" data-anchor="methodology">方法论</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="seg-switch" role="tablist" aria-label="视图切换">
+          <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-view="home">主页</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-view="resume">在线简历</button>
+        </div>
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="切换明暗主题" title="切换明暗主题">
+          <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+          </svg>
+          <svg id="iconMoon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a class="gh-link" href="https://github.com/yuyuyu6631" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- HOME VIEW -->
-    <section id="view-home" class="view active">
-      <div class="hero">
-        <p class="eyebrow mono">Test Development · Automation Engineering · AI Evaluation</p>
-        <h1>秦宇 <span>/ Qin Yu</span></h1>
-        <p class="hero-desc">
-          2026 届软件工程本科，现任职于 <strong>珠海诚锋科技（AOI 设备测试开发）</strong>。聚焦 <strong>自动化测试工程</strong>、<strong>AI 应用与大模型评测</strong> 及 <strong>半导体 / AOI 设备上位机软件测试</strong>，致力于把重复手工验证沉淀为稳定、可诊断、可复用的工程资产。
-        </p>
-        <div class="path-grid">
+  <main class="container" id="top">
+
+    <!-- ============================================================ -->
+    <!-- HOME VIEW                                                    -->
+    <!-- ============================================================ -->
+    <div id="view-home" class="view active">
+
+      <!-- Asymmetric Editorial Hero -->
+      <section class="hero">
+        <div class="hero-grid">
           <div>
-            <div class="path-step-k mono">01 / FOUNDATION</div>
-            <div class="path-step-v">业务功能测试 · JMeter 性能压测 · 接口自动化</div>
+            <p class="hero-eyebrow">Test Development · AI Evaluation · AOI Systems</p>
+            <h1 class="hero-title">
+              秦宇<span class="hero-title-en">Qin Yu</span>
+            </h1>
+            <div class="hero-rule"></div>
+            <p class="hero-lead">
+              2026 届软件工程本科，现任职于 <strong>珠海诚锋科技（AOI 设备测试开发）</strong>。长期聚焦 <strong>自动化测试工程</strong>、<strong>AI 应用与大模型评测</strong> 及 <strong>半导体上位机软件测试</strong>，把重复手工验证沉淀为稳定、可诊断、可复用的工程资产。
+            </p>
+            <div class="hero-ctas">
+              <button type="button" class="btn btn-primary" data-jump-view="resume">查看与导出 A4 简历</button>
+              <a class="btn" href="https://github.com/yuyuyu6631" target="_blank" rel="noopener">GitHub 主页 ↗</a>
+              <a class="btn btn-ghost" href="#methodology">五步测试框架 ↓</a>
+            </div>
+          </div>
+
+          <!-- Precision Optical Wafer & Inspection Instrument -->
+          <div class="instrument-card" aria-label="AOI Optical Inspection Reticle Illustration">
+            <div class="inst-head">
+              <span>OPTICAL RETICLE // 01</span>
+              <span style="color: var(--ok);">● IN SERVICE</span>
+            </div>
+            <svg viewBox="0 0 360 264" class="inst-svg" role="img" aria-label="Precision wafer reticle diagram">
+              <defs>
+                <clipPath id="heroWaferClip">
+                  <circle cx="180" cy="132" r="82"/>
+                </clipPath>
+                <pattern id="heroDieGrid" width="16" height="16" patternUnits="userSpaceOnUse" x="96" y="48">
+                  <rect x="0.8" y="0.8" width="14.4" height="14.4" rx="1.2" fill="none" stroke="var(--accent)" stroke-opacity="0.22" stroke-width="0.7"/>
+                </pattern>
+              </defs>
+
+              <!-- Outer calibration ring -->
+              <circle cx="180" cy="132" r="112" fill="none" stroke="var(--border-strong)" stroke-width="0.9"/>
+              <g class="ring-cw">
+                <circle cx="180" cy="132" r="103" fill="none" stroke="var(--accent)" stroke-opacity="0.34" stroke-width="1" stroke-dasharray="3 7"/>
+                <line x1="180" y1="22" x2="180" y2="34" stroke="var(--accent)" stroke-opacity="0.75" stroke-width="1.4"/>
+                <line x1="290" y1="132" x2="278" y2="132" stroke="var(--accent)" stroke-opacity="0.75" stroke-width="1.4"/>
+                <line x1="180" y1="242" x2="180" y2="230" stroke="var(--accent)" stroke-opacity="0.75" stroke-width="1.4"/>
+                <line x1="70" y1="132" x2="82" y2="132" stroke="var(--accent)" stroke-opacity="0.75" stroke-width="1.4"/>
+              </g>
+              <g class="ring-ccw">
+                <circle cx="180" cy="132" r="92" fill="none" stroke="var(--amber)" stroke-opacity="0.28" stroke-width="0.9" stroke-dasharray="20 14 4 14"/>
+              </g>
+
+              <!-- Silicon Wafer Disk -->
+              <circle cx="180" cy="132" r="82" fill="var(--surface-elev)" stroke="var(--border-strong)" stroke-width="1.2"/>
+              <g clip-path="url(#heroWaferClip)">
+                <rect x="96" y="48" width="168" height="168" fill="url(#heroDieGrid)"/>
+                <!-- Highlighted inspected dies -->
+                <rect x="144.8" y="112.8" width="14.4" height="14.4" rx="1.2" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-opacity="0.6" stroke-width="0.9"/>
+                <rect x="176.8" y="96.8" width="14.4" height="14.4" rx="1.2" fill="var(--accent)" fill-opacity="0.24" stroke="var(--accent)" stroke-opacity="0.7" stroke-width="0.9"/>
+                <rect x="192.8" y="128.8" width="14.4" height="14.4" rx="1.2" fill="var(--amber)" fill-opacity="0.20" stroke="var(--amber)" stroke-opacity="0.75" stroke-width="0.9"/>
+                <rect x="160.8" y="144.8" width="14.4" height="14.4" rx="1.2" fill="var(--ok)" fill-opacity="0.18" stroke="var(--ok)" stroke-opacity="0.55" stroke-width="0.9"/>
+                <line x1="160" y1="211" x2="200" y2="211" stroke="var(--muted)" stroke-opacity="0.35" stroke-width="2"/>
+              </g>
+
+              <!-- Crosshair Reticle -->
+              <circle cx="180" cy="132" r="40" fill="none" stroke="var(--accent)" stroke-opacity="0.4" stroke-width="0.9"/>
+              <circle cx="180" cy="132" r="15" fill="none" stroke="var(--amber)" stroke-opacity="0.65" stroke-width="1"/>
+              <line x1="120" y1="132" x2="159" y2="132" stroke="var(--accent)" stroke-opacity="0.5" stroke-width="0.9"/>
+              <line x1="201" y1="132" x2="240" y2="132" stroke="var(--accent)" stroke-opacity="0.5" stroke-width="0.9"/>
+              <line x1="180" y1="72" x2="180" y2="111" stroke="var(--accent)" stroke-opacity="0.5" stroke-width="0.9"/>
+              <line x1="180" y1="153" x2="180" y2="192" stroke="var(--accent)" stroke-opacity="0.5" stroke-width="0.9"/>
+              <circle cx="180" cy="132" r="2.8" fill="var(--amber)"/>
+
+              <!-- Corner Annotations -->
+              <text x="8" y="22" fill="var(--subtle)" font-family="var(--font-mono)" font-size="9.5">SHOTMARK · ALIGN</text>
+              <text x="352" y="22" text-anchor="end" fill="var(--subtle)" font-family="var(--font-mono)" font-size="9.5">REV 2026.12</text>
+              <text x="8" y="252" fill="var(--subtle)" font-family="var(--font-mono)" font-size="9.5">API · UI · LLM</text>
+              <text x="352" y="252" text-anchor="end" fill="var(--subtle)" font-family="var(--font-mono)" font-size="9.5">ZHUHAI · CN</text>
+            </svg>
+            <div class="pipeline-bar">
+              <span class="pipe-step is-active">LOAD</span>
+              <span>→</span>
+              <span class="pipe-step">ALIGN</span>
+              <span>→</span>
+              <span class="pipe-step">INSPECT</span>
+              <span>→</span>
+              <span class="pipe-step">VERIFY</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Metric Strip -->
+        <div class="metrics-strip">
+          <div>
+            <div class="metric-val">4<span class="unit">段</span></div>
+            <div class="metric-label">业务、AI 与半导体设备跨领域实践</div>
           </div>
           <div>
-            <div class="path-step-k mono">02 / CURRENT</div>
-            <div class="path-step-v">AOI 光学检测上位机测试 · 自动化体系建设</div>
+            <div class="metric-val">50<span class="unit">+</span></div>
+            <div class="metric-label">API 自动化回归场景（覆盖率 ~85%）</div>
           </div>
           <div>
-            <div class="path-step-k mono">03 / NEXT</div>
-            <div class="path-step-v">AI 应用与 Agent 评测 · 可复用测试工程</div>
+            <div class="metric-val">500<span class="unit">+</span></div>
+            <div class="metric-label">Text-to-SQL 评测查询与边界验证</div>
+          </div>
+          <div>
+            <div class="metric-val">5<span class="unit">层</span></div>
+            <div class="metric-label">自动化可靠性与诊断分层框架</div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="section">
-        <div class="section-head">
-          <h2>核心方向</h2>
-          <span class="section-label mono">FOCUS AREAS</span>
+      <!-- Focus Areas -->
+      <section class="section reveal" id="focus">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">01 / Focus Areas</div>
+            <h2 class="section-title">核心方向</h2>
+          </div>
+          <div class="section-note">围绕可靠性、可诊断性与可迁移性组织日常测试与工程实践。</div>
         </div>
-        <div class="grid-2">
-          <article class="card">
-            <div class="card-meta mono"><span>01 / AUTOMATION</span><span>Pytest · Playwright · Postman</span></div>
-            <h3>分层自动化与稳定性治理</h3>
-            <p>面向 API、UI 与设备集成场景构建分层测试结构；坚持显式等待优于固定延时、环境与测试数据隔离、失败自动留存日志与截图，以及克制的安全重试边界。</p>
-          </article>
-          <article class="card">
-            <div class="card-meta mono"><span>02 / AI EVALUATION</span><span>ChatBI · Text-to-SQL · LLM</span></div>
-            <h3>AI 应用与大模型评测</h3>
-            <p>具备企业 AI 平台 POC、ChatBI 与 Text-to-SQL 质量保障经验；系统推进面向 Agent 的任务集、轨迹分析、工具调用正确性与回归评测基线。</p>
-          </article>
-          <article class="card">
-            <div class="card-meta mono"><span>03 / SEMI &amp; AOI</span><span>Wafer · ShotMark · EFEM/EAP</span></div>
-            <h3>半导体与 AOI 设备软件测试</h3>
-            <p>覆盖上位机核心检测链路、模板与点位配置、灰度/增益及结果一致性验证，持续深化 EFEM、EAP、SEMI、PLC 状态机与通信异常恢复测试。</p>
-          </article>
-          <article class="card">
-            <div class="card-meta mono"><span>04 / WORKFLOW</span><span>Local-First · MCP · KB</span></div>
-            <h3>跨助手知识库与 AI 协同工作流</h3>
-            <p>维护结构化个人上下文库与设备隔离规范，将 AI 编程工具用于真实提效与独立审查，坚持可解释、可验证、可维护的工程代码底线。</p>
-          </article>
-        </div>
-      </div>
 
-      <div class="section">
-        <div class="section-head">
-          <h2>实践经历</h2>
-          <span class="section-label mono">EXPERIENCE</span>
-        </div>
-        <div class="timeline">
-          <div class="tl-item">
-            <div class="tl-head">
-              <h3 class="tl-title">珠海诚锋科技 · AOI 设备测试开发<span class="badge-ok mono">在职</span></h3>
-              <span class="tl-date mono">2026.09 – 至今</span>
+        <div class="focus-grid">
+          <article class="focus-card">
+            <div>
+              <div class="fc-top">
+                <span class="fc-num" style="color: var(--accent);">01</span>
+                <svg class="fc-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2L22 7L12 12L2 7Z"/><path d="M2 12L12 17L22 12"/><path d="M2 17L12 22L22 17"/>
+                </svg>
+              </div>
+              <h3 style="margin-top:16px">分层自动化与稳定性治理</h3>
+              <p>面向 API、UI 与设备集成场景构建分层测试结构；坚持显式等待优于固定延时、环境与测试数据隔离、失败自动留存日志与截图，以及克制的安全重试边界。</p>
             </div>
-            <ul>
-              <li>负责 AOI 光学检测主产品上位机软件测试，覆盖 Wafer / Die 检测流程、ShotMark 模板与点位配置及检测结果展示核心链路。</li>
-              <li>建立“前置条件 → 主流程 → 异常流程 → 数据一致性 → 恢复能力”测试分析框架，推进主产品自动化测试体系与失败现场留痕建设。</li>
-            </ul>
-          </div>
-          <div class="tl-item">
-            <div class="tl-head">
-              <h3 class="tl-title">深圳长川科技 / 长川半导体 · 软件测试助理工程师</h3>
-              <span class="tl-date mono">2026.07 – 2026.09</span>
-            </div>
-            <ul>
-              <li>负责半导体设备上位机软件功能测试、稳定性验证与配置校验，编写辅助脚本减少重复核对耗时。</li>
-            </ul>
-          </div>
-          <div class="tl-item">
-            <div class="tl-head">
-              <h3 class="tl-title">北京零壹视界科技有限公司 · AI 测试工程师（实习）</h3>
-              <span class="tl-date mono">2025.09 – 2026.06</span>
-            </div>
-            <ul>
-              <li>参与企业 AI 平台 POC、ChatBI、Text-to-SQL 与低代码平台测试，累计验证 500+ Text-to-SQL 查询并定位 20+ 缺陷。</li>
-              <li>使用 Postman、Python、SQL 参与维护 50+ API 自动化场景（覆盖率约 85%），配合 CI 将回归耗时由约 3 天缩短至 1.5 小时。</li>
-            </ul>
-          </div>
-          <div class="tl-item">
-            <div class="tl-head">
-              <h3 class="tl-title">湖南展通佳创能源 · 软件测试（实习）</h3>
-              <span class="tl-date mono">2025.05 – 2025.08</span>
-            </div>
-            <ul>
-              <li>负责燃气业务系统功能测试（400+ 用例，80+ 缺陷跟踪）及 JMeter 100 线程并发性能压测，协助推动 TPS 提升约 35%、P95 降至 1.6s。</li>
-            </ul>
-          </div>
-        </div>
-      </div>
+            <div class="fc-meta">PYTEST · PLAYWRIGHT · POSTMAN · CI</div>
+          </article>
 
-      <div class="section">
-        <div class="section-head">
-          <h2>技术栈与能力分层</h2>
-          <span class="section-label mono">SKILL MATRIX</span>
+          <article class="focus-card fc-card-amber">
+            <div>
+              <div class="fc-top">
+                <span class="fc-num">02</span>
+                <svg class="fc-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                  <rect x="3" y="14" width="7" height="7" rx="1.5"/><circle cx="17.5" cy="17.5" r="3.5"/>
+                </svg>
+              </div>
+              <h3 style="margin-top:16px">AI 应用与大模型评测</h3>
+              <p>具备企业 AI 平台 POC、ChatBI 与 Text-to-SQL 质量保障经验；正在系统推进面向 Agent 的任务集、轨迹分析、工具调用正确性与回归评测基线。</p>
+            </div>
+            <div class="fc-meta">CHATBI · TEXT-TO-SQL · LLM EVAL</div>
+          </article>
+
+          <article class="focus-card fc-card-ok">
+            <div>
+              <div class="fc-top">
+                <span class="fc-num">03</span>
+                <svg class="fc-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.3"/>
+                  <path d="M12 1v4m0 14v4M1 12h4m14 0h4"/>
+                </svg>
+              </div>
+              <h3 style="margin-top:16px">半导体与 AOI 设备软件测试</h3>
+              <p>覆盖上位机核心检测链路、模板与点位配置、灰度/增益及结果一致性验证，持续深化 EFEM、EAP、SEMI、PLC 状态机与通信异常恢复测试。</p>
+            </div>
+            <div class="fc-meta">AOI · WAFER · SHOTMARK · EFEM / EAP</div>
+          </article>
+
+          <article class="focus-card fc-card-neutral">
+            <div>
+              <div class="fc-top">
+                <span class="fc-num">04</span>
+                <svg class="fc-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <circle cx="5" cy="12" r="2.6"/><circle cx="19" cy="6" r="2.6"/><circle cx="19" cy="18" r="2.6"/>
+                  <path d="M7.5 11L16.5 7M7.5 13L16.5 17"/>
+                </svg>
+              </div>
+              <h3 style="margin-top:16px">跨助手知识库与 AI 协同工作流</h3>
+              <p>维护结构化个人上下文库与设备隔离规范，将 AI 编程工具用于真实提效与独立审查，同时坚持可解释、可验证、可维护的工程代码底线。</p>
+            </div>
+            <div class="fc-meta">LOCAL-FIRST · MCP · KNOWLEDGE BASE</div>
+          </article>
         </div>
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-meta mono"><span>项目实际使用</span><span>HANDS-ON</span></div>
-            <div class="tags">
-              <span class="tag mono">Python</span><span class="tag mono">SQL</span><span class="tag mono">Pytest</span>
-              <span class="tag mono">Playwright</span><span class="tag mono">Selenium</span><span class="tag mono">Appium</span>
-              <span class="tag mono">Postman</span><span class="tag mono">JMeter</span><span class="tag mono">Git</span>
-              <span class="tag">接口 / UI 自动化</span><span class="tag">ChatBI / Text-to-SQL 测试</span>
+      </section>
+
+      <!-- Experience Timeline -->
+      <section class="section reveal" id="experience">
+        <div class="exp-layout">
+          <aside class="exp-sidebar">
+            <div class="section-kicker">02 / Experience</div>
+            <h2 class="section-title">实践经历</h2>
+            <p>从业务功能与性能测试出发，经历企业 AI 应用评测，目前深耕半导体与 AOI 设备上位机测试开发。</p>
+            <div class="filter-group" role="group" aria-label="筛选经历领域">
+              <button type="button" class="filter-btn active" data-filter="all">
+                <span>全部经历</span><span class="filter-count">04</span>
+              </button>
+              <button type="button" class="filter-btn" data-filter="semi">
+                <span>AOI 与半导体设备</span><span class="filter-count">02</span>
+              </button>
+              <button type="button" class="filter-btn" data-filter="ai">
+                <span>AI 测试与业务性能</span><span class="filter-count">02</span>
+              </button>
+            </div>
+          </aside>
+
+          <div class="timeline" id="expTimeline">
+            <article class="tl-item is-current" data-cat="semi">
+              <div class="tl-top">
+                <h3 class="tl-company">珠海诚锋科技</h3>
+                <span class="tl-date">2026.09 – 至今</span>
+              </div>
+              <div class="tl-role">
+                AOI 设备测试开发
+                <span class="status-pill">● 在职</span>
+              </div>
+              <ul class="tl-list">
+                <li><strong>核心检测链路：</strong>负责 AOI 光学检测主产品上位机软件测试，覆盖 Wafer / Die 检测、ShotMark 模板选择与绘制、点位配置、灰度/增益参数与结果展示。</li>
+                <li><strong>框架与自动化：</strong>落地“前置条件 → 主流程 → 异常流程 → 数据一致性 → 恢复能力”五步分析方法，推进显式等待、数据隔离与失败现场留痕的自动化体系建设。</li>
+                <li><strong>工业通信深化：</strong>围绕上位机与设备控制软件交互链路，系统梳理 EFEM、EAP、SEMI、PLC 状态迁移与异常恢复测试要点。</li>
+              </ul>
+              <div class="tl-metrics">
+                <span class="metric-chip">AOI 上位机</span>
+                <span class="metric-chip">Wafer / ShotMark</span>
+                <span class="metric-chip">EFEM · EAP · SEMI · PLC</span>
+              </div>
+            </article>
+
+            <article class="tl-item" data-cat="semi">
+              <div class="tl-top">
+                <h3 class="tl-company">深圳长川科技 / 长川半导体</h3>
+                <span class="tl-date">2026.07 – 2026.09</span>
+              </div>
+              <div class="tl-role">软件测试助理工程师</div>
+              <ul class="tl-list">
+                <li><strong>上位机验证：</strong>负责半导体设备上位机软件日常功能测试、长时间稳定性验证与配置项校验，遵循规范化测试与缺陷跟踪验证流程。</li>
+                <li><strong>脚本提效：</strong>针对高频重复的配置核对与环境准备环节编写辅助脚本，降低人工逐项比对耗时与漏检风险。</li>
+              </ul>
+              <div class="tl-metrics">
+                <span class="metric-chip">稳定性测试</span>
+                <span class="metric-chip">配置校验脚本</span>
+              </div>
+            </article>
+
+            <article class="tl-item" data-cat="ai">
+              <div class="tl-top">
+                <h3 class="tl-company">北京零壹视界科技有限公司</h3>
+                <span class="tl-date">2025.09 – 2026.06</span>
+              </div>
+              <div class="tl-role">AI 测试工程师（实习）</div>
+              <ul class="tl-list">
+                <li><strong>Text-to-SQL 与 AI 平台：</strong>参与企业 AI 平台 POC、ChatBI、Text-to-SQL 与低代码平台测试，覆盖自然语言转 SQL 语义准确性、复杂查询边界与结果一致性验证。</li>
+                <li><strong>接口自动化提效：</strong>结合 Postman、Python、SQL 与 JMeter 参与构建并维护接口自动化回归场景，配合持续集成显著压缩回归周期。</li>
+              </ul>
+              <div class="tl-metrics">
+                <span class="metric-chip">500+ SQL 查询</span>
+                <span class="metric-chip">20+ 缺陷定位</span>
+                <span class="metric-chip">50+ API 场景</span>
+                <span class="metric-chip">3天 → 1.5h</span>
+              </div>
+            </article>
+
+            <article class="tl-item" data-cat="ai">
+              <div class="tl-top">
+                <h3 class="tl-company">湖南展通佳创能源</h3>
+                <span class="tl-date">2025.05 – 2025.08</span>
+              </div>
+              <div class="tl-role">软件测试（实习）</div>
+              <ul class="tl-list">
+                <li><strong>功能测试：</strong>负责燃气业务系统核心模块需求拆解、测试用例设计与缺陷跟踪验证，建立清晰的回归基准。</li>
+                <li><strong>性能压测：</strong>基于 JMeter 搭建 100 线程并发压测场景，协助定位系统瓶颈并验证调优结果。</li>
+              </ul>
+              <div class="tl-metrics">
+                <span class="metric-chip">400+ 用例</span>
+                <span class="metric-chip">80+ 缺陷</span>
+                <span class="metric-chip">TPS +35%</span>
+                <span class="metric-chip">P95 2.8s → 1.6s</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section class="section reveal" id="skills">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">03 / Capabilities</div>
+            <h2 class="section-title">技术栈与能力分层</h2>
+          </div>
+          <div class="section-note">如实区分“项目实际使用”与“当前系统深化方向”。</div>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-panel">
+            <div class="sp-head">
+              <h3 class="sp-title">项目实际使用</h3>
+              <span class="sp-tag">● HANDS-ON</span>
+            </div>
+            <div class="skill-row">
+              <div class="skill-layer">LANGUAGES</div>
+              <div class="skill-tags">
+                <span class="s-tag">Python</span>
+                <span class="s-tag">SQL</span>
+                <span class="s-tag">Git</span>
+              </div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-layer">AUTOMATION</div>
+              <div class="skill-tags">
+                <span class="s-tag accent">Pytest</span>
+                <span class="s-tag accent">Playwright</span>
+                <span class="s-tag">Selenium</span>
+                <span class="s-tag">Appium</span>
+              </div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-layer">API &amp; PERF</div>
+              <div class="skill-tags">
+                <span class="s-tag">Postman</span>
+                <span class="s-tag">JMeter</span>
+                <span class="s-tag">CI 回归配合</span>
+              </div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-layer">AI &amp; DOMAIN</div>
+              <div class="skill-tags">
+                <span class="s-tag amber">ChatBI</span>
+                <span class="s-tag amber">Text-to-SQL</span>
+                <span class="s-tag">AOI 上位机</span>
+              </div>
             </div>
           </div>
-          <div class="card">
-            <div class="card-meta mono"><span>系统深化方向</span><span>DEEPENING</span></div>
-            <ul class="clean-list">
-              <li><strong>Python 工程化</strong>：模块拆分、异常处理、日志、配置与类型提示</li>
-              <li><strong>自动化可靠性</strong>：显式等待、幂等隔离、失败诊断与环境治理</li>
-              <li><strong>AI / Agent 评测</strong>：任务集、轨迹分析、工具调用校验与回归基线</li>
-              <li><strong>工业设备通信</strong>：AOI 状态机、EFEM / EAP / SEMI / PLC 异常恢复</li>
-            </ul>
+
+          <div class="skill-panel">
+            <div class="sp-head">
+              <h3 class="sp-title">系统深化方向</h3>
+              <span class="sp-tag deep">DEEPENING</span>
+            </div>
+            <div class="track-item">
+              <span class="track-num">01</span>
+              <div>
+                <h4>Python 工程化</h4>
+                <p>模块拆分、异常处理、结构化日志、配置分层与类型提示规范。</p>
+              </div>
+            </div>
+            <div class="track-item">
+              <span class="track-num">02</span>
+              <div>
+                <h4>自动化可靠性设计</h4>
+                <p>显式等待策略、幂等隔离、安全重试边界与失败根因分类诊断。</p>
+              </div>
+            </div>
+            <div class="track-item">
+              <span class="track-num">03</span>
+              <div>
+                <h4>AI / Agent 评测体系</h4>
+                <p>任务集构建、执行轨迹分析、工具调用正确性校验与回归评测。</p>
+              </div>
+            </div>
+            <div class="track-item">
+              <span class="track-num">04</span>
+              <div>
+                <h4>工业设备通信与状态机</h4>
+                <p>AOI 图像/结果链路、EFEM / EAP / SEMI / PLC 通信异常定位。</p>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="section">
-        <div class="section-head">
-          <h2>测试工程原则</h2>
-          <span class="section-label mono">PRINCIPLES</span>
+      <!-- Methodology + Engineering Principles -->
+      <section class="section reveal" id="methodology">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">04 / Methodology</div>
+            <h2 class="section-title">五步测试分析框架</h2>
+          </div>
+          <div class="section-note">点击任意步骤查看检查点、常见异常与自动化策略。</div>
         </div>
-        <pre class="principles mono">01. Explicit waits over fixed sleeps; diagnosable failures over silent retries.
-02. Every test case must be isolated, reproducible, and traceable to version &amp; data.
-03. Separate verified facts from assumptions — especially in equipment &amp; AI systems.
-04. Use AI tools for leverage, never as a black box you cannot debug or maintain.</pre>
-      </div>
+
+        <div class="method-tabs" role="tablist" aria-label="测试分析五步框架">
+          <button type="button" class="m-tab active" role="tab" aria-selected="true" data-step="0">
+            <span class="m-tab-num">STEP 01</span>
+            <span class="m-tab-name">前置条件</span>
+          </button>
+          <button type="button" class="m-tab" role="tab" aria-selected="false" data-step="1">
+            <span class="m-tab-num">STEP 02</span>
+            <span class="m-tab-name">核心主流程</span>
+          </button>
+          <button type="button" class="m-tab" role="tab" aria-selected="false" data-step="2">
+            <span class="m-tab-num">STEP 03</span>
+            <span class="m-tab-name">异常与边界</span>
+          </button>
+          <button type="button" class="m-tab" role="tab" aria-selected="false" data-step="3">
+            <span class="m-tab-num">STEP 04</span>
+            <span class="m-tab-name">数据一致性</span>
+          </button>
+          <button type="button" class="m-tab" role="tab" aria-selected="false" data-step="4">
+            <span class="m-tab-num">STEP 05</span>
+            <span class="m-tab-name">恢复能力</span>
+          </button>
+        </div>
+
+        <div class="method-panel" id="methodPanel">
+          <div class="mp-col">
+            <h4>检查重点 · Checkpoints</h4>
+            <p id="mpCheck"></p>
+          </div>
+          <div class="mp-col warn">
+            <h4>典型风险 · Failure Modes</h4>
+            <p id="mpRisk"></p>
+          </div>
+          <div class="mp-col ok">
+            <h4>自动化策略 · Verification</h4>
+            <p id="mpAuto"></p>
+          </div>
+        </div>
+
+        <div class="principles-list">
+          <div class="p-row">
+            <span class="p-idx">P.01</span>
+            <div>
+              <span class="p-en">Explicit waits over fixed sleeps; diagnosable failures over silent retries.</span>
+              <span class="p-zh">显式等待优于固定延时；可诊断的失败优于静默重试掩盖缺陷。</span>
+            </div>
+          </div>
+          <div class="p-row">
+            <span class="p-idx">P.02</span>
+            <div>
+              <span class="p-en">Every test case must be isolated, reproducible, and traceable to version &amp; data.</span>
+              <span class="p-zh">用例必须独立、可复现，并能追溯到对应版本、环境与测试数据。</span>
+            </div>
+          </div>
+          <div class="p-row">
+            <span class="p-idx">P.03</span>
+            <div>
+              <span class="p-en">Separate verified facts from assumptions — especially in equipment &amp; AI systems.</span>
+              <span class="p-zh">严格区分已验证事实与推测，不在设备协议或 AI 输出上编造结论。</span>
+            </div>
+          </div>
+          <div class="p-row">
+            <span class="p-idx">P.04</span>
+            <div>
+              <span class="p-en">Use AI tools for leverage, never as a black box you cannot debug or maintain.</span>
+              <span class="p-zh">善用 AI 工具放大工程效率，但不交付自己无法调试和维护的黑盒代码。</span>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <footer class="no-print">
-        <span>© 2026 秦宇 (Qin Yu) · 湖南涉外经济学院 软件工程本科</span>
-        <span class="mono"><a href="https://github.com/yuyuyu6631" target="_blank" rel="noopener">github.com/yuyuyu6631</a></span>
+        <span>© 2026 秦宇 (Qin Yu) · 湖南涉外经济学院 软件工程本科（2022–2026）</span>
+        <span class="mono">
+          <a href="https://github.com/yuyuyu6631" target="_blank" rel="noopener">github.com/yuyuyu6631</a>
+          &nbsp;·&nbsp;
+          <a href="https://github.com/yuyuyu6631/yuyuyu6631.github.io/blob/main/RESUME.md" target="_blank" rel="noopener">RESUME.md</a>
+        </span>
       </footer>
-    </section>
+    </div>
 
-    <!-- RESUME VIEW -->
-    <section id="view-resume" class="view">
-      <div class="resume-toolbar no-print">
-        <div class="nav-actions">
-          <span style="font-size:12px;color:var(--muted)">投递侧重：</span>
-          <button type="button" class="btn btn-primary focus-btn" data-focus="general">综合版</button>
-          <button type="button" class="btn focus-btn" data-focus="ai">偏 AI 测试与评测</button>
-          <button type="button" class="btn focus-btn" data-focus="aoi">偏设备软件与自动化</button>
+    <!-- ============================================================ -->
+    <!-- ONLINE A4 RESUME VIEW                                        -->
+    <!-- ============================================================ -->
+    <div id="view-resume" class="view resume-wrap">
+      <div class="resume-controls no-print">
+        <div class="rc-row">
+          <div class="rc-group">
+            <span class="rc-label">投递侧重：</span>
+            <button type="button" class="focus-pill active" data-focus="general">综合版（测试开发 / AI 测试）</button>
+            <button type="button" class="focus-pill" data-focus="ai">偏 AI 测试与评测</button>
+            <button type="button" class="focus-pill" data-focus="aoi">偏设备软件与自动化</button>
+          </div>
+          <button type="button" class="btn btn-primary" id="printBtn">打印 / 导出 A4 PDF</button>
         </div>
-        <button type="button" class="btn btn-primary" id="printBtn">打印 / 导出 PDF</button>
+        <div class="contact-inputs">
+          <span class="rc-label">本地导出信息：</span>
+          <input type="text" class="c-input" id="inPhone" placeholder="手机号（仅本地渲染）" autocomplete="off" />
+          <input type="text" class="c-input" id="inEmail" placeholder="邮箱（仅本地渲染）" autocomplete="off" />
+          <input type="text" class="c-input" id="inCity" placeholder="意向城市（如 珠海/深圳）" autocomplete="off" />
+          <span class="c-hint">仅用于浏览器导出 PDF，不上传或保存在仓库中</span>
+        </div>
       </div>
 
-      <article class="resume-sheet">
-        <header class="resume-header">
+      <article class="a4-paper">
+        <header class="a4-head">
           <div>
-            <h1>秦宇</h1>
-            <p class="resume-role" id="resumeRole">求职意向：测试开发工程师 / AI 测试工程师 / 自动化测试工程师</p>
+            <h1 class="a4-name">秦宇</h1>
+            <p class="a4-role" id="resumeRole">求职意向：测试开发工程师 / AI 测试工程师 / 自动化测试工程师</p>
           </div>
-          <div class="resume-meta mono">
-            <div>当前状态：在职 · 珠海诚锋科技 ｜ 2026 届软件工程本科</div>
-            <div>GitHub: github.com/yuyuyu6631 ｜ 主页: yuyuyu6631.github.io</div>
-            <div>意向城市：珠海 / 深圳 / 广州</div>
+          <div class="a4-contact">
+            <div>在职 · 珠海诚锋科技 ｜ 2026 届软件工程本科</div>
+            <div>github.com/yuyuyu6631 ｜ yuyuyu6631.github.io</div>
+            <div id="a4ContactLine">意向城市：珠海 / 深圳 / 广州</div>
           </div>
         </header>
 
-        <div class="resume-sec">
-          <h2>个人简介</h2>
+        <section class="a4-sec">
+          <h2 class="a4-sec-title">个人简介 · Summary</h2>
           <p id="resumeSummary">2026 届软件工程本科毕业生，具备企业 AI 平台（ChatBI / Text-to-SQL）、接口自动化与性能压测，以及半导体 / AOI 光学检测设备上位机软件测试实践经历。擅长将重复手工验证沉淀为分层自动化脚本、结构化测试框架与可追溯质量资产；善用 AI 编程工具提升脚本开发与分析效率，持续深化 Python 工程化、自动化可靠性设计及 AI / Agent 评测体系能力。</p>
-        </div>
+        </section>
 
-        <div class="resume-sec">
-          <h2>技术能力</h2>
+        <section class="a4-sec">
+          <h2 class="a4-sec-title">技术能力 · Skills</h2>
           <ul>
-            <li><strong>编程与数据：</strong>Python、SQL（自动化脚本编写、数据核对与提效实践；持续强化模块化、异常处理、日志与类型提示规范）。</li>
+            <li><strong>编程与数据：</strong>Python、SQL、Git（具备自动化脚本编写、数据核对与提效实践；持续完善模块化、异常处理、日志与类型规范）。</li>
             <li><strong>测试与自动化：</strong>Pytest、Playwright、Selenium、Appium、Postman、JMeter；熟悉接口自动化、UI 自动化、性能压测与 CI 回归配合。</li>
-            <li><strong>AI 应用测试：</strong>具备企业 AI 平台 POC、ChatBI 与 Text-to-SQL 功能及边界测试经验；持续构建 Agent 任务集、轨迹分析与回归评测能力。</li>
+            <li><strong>AI 应用测试：</strong>具备企业 AI 平台 POC、ChatBI 与 Text-to-SQL 功能及边界测试经验；持续推进 Agent 任务集、轨迹分析与回归评测。</li>
             <li><strong>设备软件测试：</strong>熟悉 AOI 光学检测上位机核心检测链路（Wafer / ShotMark / 模板与点位设置 / 检测结果一致性），持续深化 EFEM / EAP / SEMI / PLC 通信测试。</li>
           </ul>
-        </div>
+        </section>
 
-        <div class="resume-sec">
-          <h2>工作与实习经历</h2>
+        <section class="a4-sec">
+          <h2 class="a4-sec-title">工作与实习经历 · Experience</h2>
           <div id="expList">
-            <div class="resume-exp" data-exp="aoi">
-              <div class="tl-head">
-                <strong>珠海诚锋科技 ｜ AOI 设备测试开发</strong>
-                <span class="tl-date mono">2026.09 – 至今（在职）</span>
+            <div class="a4-exp" data-exp="aoi">
+              <div class="a4-exp-head">
+                <div class="a4-exp-title">珠海诚锋科技 <span>｜ AOI 设备测试开发（在职）</span></div>
+                <div class="a4-exp-date">2026.09 – 至今</div>
               </div>
               <ul>
-                <li>负责 AOI 光学检测主产品上位机软件测试，覆盖 Wafer / Die 检测、ShotMark 模板选择与绘制、点位配置、灰度/增益参数及检测结果展示核心流程。</li>
-                <li>建立“前置条件 → 主流程 → 异常流程（缺模板、点位越界、图像缺失、通信中断、超时、重复操作）→ 数据一致性 → 恢复能力”测试分析框架。</li>
-                <li>推进主产品自动化测试体系建设，落实显式等待、数据环境隔离与失败现场留痕（日志/截图/上下文），降低高频手工回归成本。</li>
-                <li>围绕上位机与设备控制软件交互链路，持续梳理 EFEM、EAP、SEMI、PLC 状态迁移、报警互锁与通信异常恢复测试要点。</li>
+                <li><strong>核心链路测试：</strong>负责 AOI 光学检测主产品上位机软件测试，覆盖 Wafer / Die 检测、ShotMark 模板选择与绘制、点位配置、灰度/增益参数及结果展示。</li>
+                <li><strong>异常分析框架：</strong>建立“前置条件 → 主流程 → 异常流程（缺模板、点位越界、图像缺失、通信中断、超时、重复操作）→ 数据一致性 → 恢复能力”测试分析方法。</li>
+                <li><strong>自动化体系建设：</strong>推进主产品自动化测试，落实显式等待、数据环境隔离与失败现场留痕（日志/截图/上下文），逐步降低高频手工回归成本。</li>
+                <li><strong>工业通信深化：</strong>围绕上位机与设备控制软件交互链路，梳理 EFEM、EAP、SEMI、PLC 状态迁移、报警互锁与通信异常恢复测试要点。</li>
               </ul>
             </div>
 
-            <div class="resume-exp" data-exp="semi">
-              <div class="tl-head">
-                <strong>深圳长川科技 / 长川半导体 ｜ 软件测试助理工程师</strong>
-                <span class="tl-date mono">2026.07 – 2026.09</span>
+            <div class="a4-exp" data-exp="semi">
+              <div class="a4-exp-head">
+                <div class="a4-exp-title">深圳长川科技 / 长川半导体 <span>｜ 软件测试助理工程师</span></div>
+                <div class="a4-exp-date">2026.07 – 2026.09</div>
               </div>
               <ul>
-                <li>负责半导体设备上位机软件日常功能测试、长时间稳定性验证与配置项校验，遵循规范化设备软件测试与缺陷跟踪验证流程。</li>
-                <li>针对高频重复的配置核对与测试准备环节编写辅助脚本，降低人工逐项比对耗时与漏检风险。</li>
+                <li><strong>上位机验证：</strong>负责半导体设备上位机软件日常功能测试、长时间稳定性验证与配置项校验，遵循规范化设备软件测试与缺陷跟踪验证流程。</li>
+                <li><strong>脚本提效：</strong>针对高频重复的配置核对与测试准备环节编写辅助脚本，降低人工逐项比对耗时与漏检风险。</li>
               </ul>
             </div>
 
-            <div class="resume-exp" data-exp="ai">
-              <div class="tl-head">
-                <strong>北京零壹视界科技有限公司 ｜ AI 测试工程师（实习）</strong>
-                <span class="tl-date mono">2025.09 – 2026.06</span>
+            <div class="a4-exp" data-exp="ai">
+              <div class="a4-exp-head">
+                <div class="a4-exp-title">北京零壹视界科技有限公司 <span>｜ AI 测试工程师（实习）</span></div>
+                <div class="a4-exp-date">2025.09 – 2026.06</div>
               </div>
               <ul>
-                <li>参与企业 AI 平台 POC、ChatBI、Text-to-SQL 与低代码平台测试，覆盖自然语言转 SQL 语义准确性、复杂查询边界与结果一致性验证，累计验证 500+ 查询并定位推动修复 20+ 缺陷。</li>
-                <li>结合 Postman、Python、SQL 与 JMeter 参与构建并维护 50+ API 自动化测试场景（覆盖率约 85%），配合持续集成将单轮回归耗时由约 3 天缩短至 1.5 小时。</li>
+                <li><strong>AI 平台评测：</strong>参与企业 AI 平台 POC、ChatBI、Text-to-SQL 与低代码平台测试，覆盖自然语言转 SQL 语义准确性与复杂查询边界，累计验证 <strong>500+</strong> 查询并定位修复 <strong>20+</strong> 缺陷。</li>
+                <li><strong>接口自动化：</strong>结合 Postman、Python、SQL 与 JMeter 维护 <strong>50+</strong> API 自动化场景（覆盖率约 <strong>85%</strong>），配合持续集成将单轮回归耗时由约 <strong>3 天</strong> 缩短至 <strong>1.5 小时</strong>。</li>
               </ul>
             </div>
 
-            <div class="resume-exp" data-exp="perf">
-              <div class="tl-head">
-                <strong>湖南展通佳创能源 ｜ 软件测试（实习）</strong>
-                <span class="tl-date mono">2025.05 – 2025.08</span>
+            <div class="a4-exp" data-exp="perf">
+              <div class="a4-exp-head">
+                <div class="a4-exp-title">湖南展通佳创能源 <span>｜ 软件测试（实习）</span></div>
+                <div class="a4-exp-date">2025.05 – 2025.08</div>
               </div>
               <ul>
-                <li>负责燃气业务系统核心模块功能测试，完成需求拆解、测试用例设计与缺陷跟踪，累计执行 400+ 用例并提交跟踪 80+ 缺陷。</li>
-                <li>基于 JMeter 搭建 100 线程并发性能压测场景，协助定位系统响应瓶颈并验证调优结果，推动 TPS 提升约 35%，P95 响应时间由约 2.8s 降至 1.6s。</li>
+                <li><strong>业务功能测试：</strong>负责燃气业务系统核心模块功能测试，完成需求拆解、用例设计与缺陷跟踪，累计执行 <strong>400+</strong> 用例并提交 <strong>80+</strong> 缺陷。</li>
+                <li><strong>性能压测分析：</strong>基于 JMeter 搭建 <strong>100 线程</strong> 并发压测场景，协助定位瓶颈并验证调优结果，推动 TPS 提升约 <strong>35%</strong>，P95 响应时间由约 <strong>2.8s</strong> 降至 <strong>1.6s</strong>。</li>
               </ul>
             </div>
           </div>
-        </div>
+        </section>
 
-        <div class="resume-sec">
-          <h2>工程沉淀与个人实践</h2>
+        <section class="a4-sec">
+          <h2 class="a4-sec-title">工程沉淀与个人实践 · Practice</h2>
           <ul>
             <li><strong>分层自动化可靠性规范：</strong>梳理单元/组件、API、UI、设备集成与风险回归五层测试职责，明确显式等待、用例独立性、失败留痕与可追溯执行报告标准。</li>
-            <li><strong>跨 AI 助手个人知识库与工作流体系：</strong>基于 GitHub 维护结构化个人上下文与技术文档体系，明确隐私与设备隔离边界，结合本地工具与自动化工作流沉淀可迁移的测试方法。</li>
+            <li><strong>跨 AI 助手个人知识库与工作流：</strong>基于 GitHub 维护结构化个人上下文与技术文档体系，明确隐私与设备隔离边界，结合本地工具与自动化工作流沉淀可迁移的测试方法。</li>
           </ul>
-        </div>
+        </section>
 
-        <div class="resume-sec" style="margin-bottom:0">
-          <h2>教育背景</h2>
-          <div class="tl-head">
-            <span><strong>湖南涉外经济学院</strong> ｜ 软件工程（本科）</span>
-            <span class="tl-date mono">2022.09 – 2026.06</span>
+        <section class="a4-sec">
+          <h2 class="a4-sec-title">教育背景 · Education</h2>
+          <div class="a4-exp-head">
+            <div class="a4-exp-title">湖南涉外经济学院 <span>｜ 软件工程（本科）</span></div>
+            <div class="a4-exp-date">2022.09 – 2026.06</div>
           </div>
-        </div>
+        </section>
       </article>
-    </section>
+    </div>
   </main>
 
   <script>
     (function () {
       const root = document.documentElement;
-      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const sunIcon = document.getElementById('iconSun');
+      const moonIcon = document.getElementById('iconMoon');
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        sunIcon.style.display = theme === 'dark' ? 'block' : 'none';
+        moonIcon.style.display = theme === 'dark' ? 'none' : 'block';
+      }
+
       const savedTheme = localStorage.getItem('qy-theme');
-      root.setAttribute('data-theme', savedTheme || (prefersDark ? 'dark' : 'light'));
+      applyTheme(savedTheme || 'light');
 
       document.getElementById('themeBtn').addEventListener('click', () => {
         const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        root.setAttribute('data-theme', next);
+        applyTheme(next);
         localStorage.setItem('qy-theme', next);
       });
 
-      const viewBtns = document.querySelectorAll('[data-view]');
+      // View switcher
+      const segBtns = document.querySelectorAll('.seg-btn');
       const views = {
         home: document.getElementById('view-home'),
         resume: document.getElementById('view-resume')
       };
-      function showView(name) {
+
+      function showView(name, anchor) {
         Object.keys(views).forEach(k => views[k].classList.toggle('active', k === name));
-        viewBtns.forEach(b => b.classList.toggle('btn-primary', b.dataset.view === name));
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        segBtns.forEach(b => {
+          const on = b.dataset.view === name;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', String(on));
+        });
+        if (anchor) {
+          setTimeout(() => {
+            const target = document.getElementById(anchor);
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+          }, 40);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
       }
-      viewBtns.forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
 
-      document.getElementById('printBtn').addEventListener('click', () => window.print());
+      segBtns.forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
+      document.querySelectorAll('[data-jump-view]').forEach(el => {
+        el.addEventListener('click', () => showView(el.dataset.jumpView));
+      });
+      document.getElementById('brandHome').addEventListener('click', e => {
+        e.preventDefault();
+        showView('home');
+      });
+      document.querySelectorAll('[data-anchor]').forEach(a => {
+        a.addEventListener('click', e => {
+          e.preventDefault();
+          showView('home', a.dataset.anchor);
+        });
+      });
 
+      // Subtle scroll reveals
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach(el => io.observe(el));
+      } else {
+        reveals.forEach(el => el.classList.add('in'));
+      }
+
+      // Experience filter
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const tlItems = document.querySelectorAll('#expTimeline .tl-item');
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const f = btn.dataset.filter;
+          filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+          tlItems.forEach(item => {
+            const show = f === 'all' || item.dataset.cat === f;
+            item.classList.toggle('hidden', !show);
+          });
+        });
+      });
+
+      // 5-Step Methodology Interactive Inspector
+      const stepsData = [
+        {
+          check: '确认设备/服务初始状态、加载的配方与模板、账号权限、环境变量及依赖配置是否就绪且隔离。',
+          risk: '脏数据污染、残留会话、错误配方或低权限状态下直接触发核心检测导致误报或环境不可用。',
+          auto: '通过 fixture 或前置钩子构造独立状态并校验健康探针，用例结束执行可预测清理动作。'
+        },
+        {
+          check: '完整验证核心链路：加载 → 参数/模板选择 → 定位与校准 → 采集/执行 → 结果展示与持久化保存。',
+          risk: '步骤间状态传递丢失、UI 反馈早于底层完成、参数变更未真正生效至执行端。',
+          auto: '采用状态驱动的显式等待断言每个关键迁移节点，避免固定 sleep 造成脆弱假失败。'
+        },
+        {
+          check: '覆盖缺模板、模板损坏、点位越界、图像缺失、通信中断、设备忙、请求超时与高频重复点击。',
+          risk: '空指针崩溃、界面假死无提示、无保护的并发指令引发状态错乱或错误被静默吞掉。',
+          auto: '利用参数化用例与桩/模拟异常注入校验错误码、提示语义及超时边界，杜绝静默重试。'
+        },
+        {
+          check: '交叉核对界面展示值、运行日志、导出文件、数据库记录及设备端反馈结果是否完全一致。',
+          risk: '前端显示正常但落库/文件缺失字段、时间戳或精度截断、日志与真实状态自相矛盾。',
+          auto: '在断言层同时比对响应契约、落盘产物与结构化日志，失败自动附带现场截图与请求上下文。'
+        },
+        {
+          check: '验证取消操作、安全重试、重新加载、断连重连及异常中断后，系统能否恢复并继续后续流程。',
+          risk: '异常退出后锁定资源无法释放、句柄泄漏、半成品数据阻塞下一次任务或必须重启软件。',
+          auto: '设计断连/中断后的恢复回归用例，确保可追溯至版本号与测试数据，独立可重复运行。'
+        }
+      ];
+
+      const mTabs = document.querySelectorAll('.m-tab');
+      const mpCheck = document.getElementById('mpCheck');
+      const mpRisk = document.getElementById('mpRisk');
+      const mpAuto = document.getElementById('mpAuto');
+
+      function renderStep(idx) {
+        const d = stepsData[idx];
+        mpCheck.textContent = d.check;
+        mpRisk.textContent = d.risk;
+        mpAuto.textContent = d.auto;
+        mTabs.forEach((t, i) => {
+          const active = i === idx;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+      }
+      renderStep(0);
+      mTabs.forEach(t => t.addEventListener('click', () => renderStep(Number(t.dataset.step))));
+
+      // Resume Role Focus Switcher
       const modes = {
         general: {
           role: '求职意向：测试开发工程师 / AI 测试工程师 / 自动化测试工程师',
@@ -541,7 +1884,7 @@
         }
       };
 
-      const focusBtns = document.querySelectorAll('.focus-btn');
+      const focusBtns = document.querySelectorAll('.focus-pill');
       const roleEl = document.getElementById('resumeRole');
       const summaryEl = document.getElementById('resumeSummary');
       const expList = document.getElementById('expList');
@@ -554,9 +1897,30 @@
             const node = expList.querySelector(`[data-exp="${k}"]`);
             if (node) expList.appendChild(node);
           });
-          focusBtns.forEach(b => b.classList.toggle('btn-primary', b === btn));
+          focusBtns.forEach(b => b.classList.toggle('active', b === btn));
         });
       });
+
+      // Local-only Quick Contact Injector for PDF export
+      const inPhone = document.getElementById('inPhone');
+      const inEmail = document.getElementById('inEmail');
+      const inCity = document.getElementById('inCity');
+      const contactLine = document.getElementById('a4ContactLine');
+
+      function updateContact() {
+        const parts = [];
+        const ph = inPhone.value.trim();
+        const em = inEmail.value.trim();
+        const ct = inCity.value.trim() || '珠海 / 深圳 / 广州';
+        if (ph) parts.push('TEL: ' + ph);
+        if (em) parts.push(em);
+        parts.push('意向城市：' + ct);
+        contactLine.textContent = parts.join(' ｜ ');
+      }
+      [inPhone, inEmail, inCity].forEach(inp => inp.addEventListener('input', updateContact));
+
+      // Print
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
     })();
   </script>
 </body>

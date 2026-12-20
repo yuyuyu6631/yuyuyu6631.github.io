@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>秦宇 (Qin Yu)｜Test Development &amp; AI Evaluation</title>
   <meta name="description" content="秦宇个人主页与在线 A4 简历，聚焦自动化测试工程、AI 应用与大模型评测、半导体及 AOI 设备上位机软件测试。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="秦宇 (Qin Yu)｜Test Development &amp; AI Evaluation" />
+  <meta property="og:description" content="2026 届软件工程本科，聚焦自动化测试工程、AI 应用与大模型评测及 AOI 设备上位机软件测试。" />
+  <meta property="og:url" content="https://yuyuyu6631.github.io/" />
+  <meta name="theme-color" content="#F5F3EE" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0E1114" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230D6E6E'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23FCFBF8' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23F59E0B'/%3E%3Cpath d='M16 4.5v3.5M16 24v3.5M4.5 16H8M24 16h3.5' stroke='%23FCFBF8' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -125,6 +132,16 @@
       gap: 16px;
       height: 62px;
     }
+    .scroll-progress {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--amber));
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
     .brand {
       display: inline-flex;
       align-items: center;
@@ -147,13 +164,28 @@
       gap: 24px;
     }
     .nav-link {
+      position: relative;
       font-size: 13px;
       font-weight: 500;
       color: var(--muted);
       transition: color 0.18s var(--ease-out);
       white-space: nowrap;
+      padding: 4px 0;
     }
-    .nav-link:hover { color: var(--text); }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1.5px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.2s var(--ease-out);
+    }
+    .nav-link:hover, .nav-link.is-active { color: var(--text); }
+    .nav-link.is-active::after { transform: scaleX(1); }
     .nav-right {
       display: flex;
       align-items: center;
@@ -964,6 +996,7 @@
       border-bottom: 2px solid #0D6E6E;
       margin-bottom: 22px;
     }
+    .a4-head > div:first-child { min-width: 0; flex: 1; }
     .a4-name {
       margin: 0;
       font-family: var(--font-serif-sc);
@@ -975,17 +1008,20 @@
     }
     .a4-role {
       margin: 6px 0 0;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       color: #0D6E6E;
+      white-space: nowrap;
     }
     .a4-contact {
       text-align: right;
-      font-size: 12px;
+      font-size: 11.5px;
       color: #52525B;
-      line-height: 1.75;
+      line-height: 1.7;
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .a4-sec {
       margin-bottom: 18px;
@@ -1044,13 +1080,58 @@
       white-space: nowrap;
     }
 
+    /* Interactive optical instrument states */
+    .inst-layer { transition: opacity 0.28s var(--ease-out), stroke-opacity 0.28s var(--ease-out), filter 0.28s var(--ease-out); }
+    .instrument-card[data-stage="load"] .layer-wafer { opacity: 1; }
+    .instrument-card[data-stage="load"] .layer-align { opacity: 0.42; }
+    .instrument-card[data-stage="load"] .layer-inspect { opacity: 0.36; }
+    .instrument-card[data-stage="load"] .layer-verify { opacity: 0.42; }
+    .instrument-card[data-stage="align"] .layer-wafer { opacity: 0.72; }
+    .instrument-card[data-stage="align"] .layer-align { opacity: 1; }
+    .instrument-card[data-stage="align"] .layer-inspect { opacity: 0.35; }
+    .instrument-card[data-stage="align"] .layer-verify { opacity: 0.50; }
+    .instrument-card[data-stage="inspect"] .layer-wafer { opacity: 0.85; }
+    .instrument-card[data-stage="inspect"] .layer-align { opacity: 0.55; }
+    .instrument-card[data-stage="inspect"] .layer-inspect { opacity: 1; }
+    .instrument-card[data-stage="inspect"] .layer-verify { opacity: 0.45; }
+    .instrument-card[data-stage="verify"] .layer-wafer { opacity: 0.9; }
+    .instrument-card[data-stage="verify"] .layer-align { opacity: 0.72; }
+    .instrument-card[data-stage="verify"] .layer-inspect { opacity: 0.85; }
+    .instrument-card[data-stage="verify"] .layer-verify { opacity: 1; }
+    .pipe-step-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--subtle);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      padding: 3px 7px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: color 0.18s, background 0.18s;
+    }
+    .pipe-step-btn:hover { color: var(--text); background: var(--surface-muted); }
+    .pipe-step-btn.is-active { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+    .inst-caption {
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.8px;
+      color: var(--muted);
+      text-align: center;
+      min-height: 18px;
+      transition: opacity 0.2s ease;
+    }
+    .method-panel.is-switching { opacity: 0.25; transform: translateY(3px); }
+    .method-panel { transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out); }
+
     /* Responsive */
     @media (max-width: 920px) {
       .hero-grid { grid-template-columns: 1fr; gap: 36px; }
       .exp-layout { grid-template-columns: 1fr; gap: 24px; }
       .exp-sidebar { position: static; }
       .filter-group { flex-direction: row; flex-wrap: wrap; }
-      .method-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .method-panel { grid-template-columns: 1fr; gap: 18px; }
       .nav-center { display: none; }
     }
@@ -1058,7 +1139,8 @@
       .container { padding: 0 18px; }
       .topbar-inner { height: 56px; gap: 8px; }
       .brand-sub, .gh-link { display: none; }
-      .hero { padding: 40px 0 36px; }
+      .hero { padding: 38px 0 34px; }
+      .hero-eyebrow { font-size: 10px; letter-spacing: 0.08em; margin-bottom: 14px; }
       .hero-title-en { display: block; margin-left: 0; margin-top: 2px; font-size: 0.72em; }
       .metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 32px; }
       .focus-grid, .skills-grid { grid-template-columns: 1fr; }
@@ -1066,8 +1148,18 @@
       .section-header { flex-direction: column; align-items: flex-start; gap: 6px; }
       .section-note { text-align: left; }
       .skill-row { grid-template-columns: 1fr; gap: 6px; }
+      .method-tabs {
+        display: flex;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 4px;
+      }
+      .method-tabs::-webkit-scrollbar { display: none; }
+      .m-tab { flex: 0 0 auto; min-width: 112px; padding: 11px 12px; }
       .a4-paper { padding: 26px 20px; }
       .a4-head { flex-direction: column; align-items: flex-start; }
+      .a4-role, .a4-contact { white-space: normal; }
       .a4-contact { text-align: left; }
       .a4-exp-head { flex-direction: column; gap: 2px; }
       .c-hint { margin-left: 0; width: 100%; }
@@ -1095,8 +1187,14 @@
         box-shadow: none !important;
         padding: 0 !important;
         border-radius: 0 !important;
+        line-height: 1.48 !important;
       }
-      @page { size: A4; margin: 13mm 14mm; }
+      .a4-head { padding-bottom: 10px !important; margin-bottom: 13px !important; }
+      .a4-sec { margin-bottom: 12px !important; }
+      .a4-sec-title { margin-bottom: 6px !important; padding-bottom: 3px !important; }
+      .a4-exp { margin-bottom: 9px !important; }
+      .a4-paper li { margin-bottom: 2.5px !important; }
+      @page { size: A4; margin: 11mm 13mm; }
     }
   </style>
 </head>
@@ -1142,6 +1240,7 @@
         <a class="gh-link" href="https://github.com/yuyuyu6631" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   </header>
 
   <main class="container" id="top">
@@ -1161,7 +1260,7 @@
             </h1>
             <div class="hero-rule"></div>
             <p class="hero-lead">
-              2026 届软件工程本科，现任职于 <strong>珠海诚锋科技（AOI 设备测试开发）</strong>。长期聚焦 <strong>自动化测试工程</strong>、<strong>AI 应用与大模型评测</strong> 及 <strong>半导体上位机软件测试</strong>，把重复手工验证沉淀为稳定、可诊断、可复用的工程资产。
+              2026 届软件工程本科，常驻广东珠海。专注于 <strong>研发测试（SDET）</strong>、<strong>Windows GUI / API 自动化测试</strong>、<strong>本地优先工具与可观测性</strong> 及 <strong>AI &amp; Agent 评测</strong>，把重复手工验证沉淀为稳定、可诊断、可复用的工程资产。
             </p>
             <div class="hero-ctas">
               <button type="button" class="btn btn-primary" data-jump-view="resume">查看与导出 A4 简历</button>
@@ -1170,55 +1269,73 @@
             </div>
           </div>
 
-          <!-- Precision Optical Wafer & Inspection Instrument -->
-          <div class="instrument-card" aria-label="AOI Optical Inspection Reticle Illustration">
+          <!-- Interactive Precision Optical Wafer & Inspection Instrument -->
+          <div class="instrument-card" id="instCard" data-stage="align" aria-label="AOI Optical Inspection Reticle Illustration">
             <div class="inst-head">
               <span>OPTICAL RETICLE // 01</span>
               <span style="color: var(--ok);">● IN SERVICE</span>
             </div>
-            <svg viewBox="0 0 360 264" class="inst-svg" role="img" aria-label="Precision wafer reticle diagram">
+            <svg viewBox="0 0 360 264" class="inst-svg" role="img" aria-label="Interactive precision wafer reticle diagram">
               <defs>
                 <clipPath id="heroWaferClip">
                   <circle cx="180" cy="132" r="82"/>
                 </clipPath>
+                <linearGradient id="heroWaferSheen" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+                  <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0"/>
+                  <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.09"/>
+                </linearGradient>
                 <pattern id="heroDieGrid" width="16" height="16" patternUnits="userSpaceOnUse" x="96" y="48">
                   <rect x="0.8" y="0.8" width="14.4" height="14.4" rx="1.2" fill="none" stroke="var(--accent)" stroke-opacity="0.22" stroke-width="0.7"/>
                 </pattern>
               </defs>
 
-              <!-- Outer calibration ring -->
-              <circle cx="180" cy="132" r="112" fill="none" stroke="var(--border-strong)" stroke-width="0.9"/>
-              <g class="ring-cw">
-                <circle cx="180" cy="132" r="103" fill="none" stroke="var(--accent)" stroke-opacity="0.34" stroke-width="1" stroke-dasharray="3 7"/>
-                <line x1="180" y1="22" x2="180" y2="34" stroke="var(--accent)" stroke-opacity="0.75" stroke-width="1.4"/>
-                <line x1="290" y1="132" x2="278" y2="132" stroke="var(--accent)" stroke-opacity="0.75" stroke-width="1.4"/>
-                <line x1="180" y1="242" x2="180" y2="230" stroke="var(--accent)" stroke-opacity="0.75" stroke-width="1.4"/>
-                <line x1="70" y1="132" x2="82" y2="132" stroke="var(--accent)" stroke-opacity="0.75" stroke-width="1.4"/>
-              </g>
-              <g class="ring-ccw">
-                <circle cx="180" cy="132" r="92" fill="none" stroke="var(--amber)" stroke-opacity="0.28" stroke-width="0.9" stroke-dasharray="20 14 4 14"/>
+              <!-- Verify Outer Calibration Ring -->
+              <g class="inst-layer layer-verify">
+                <circle cx="180" cy="132" r="112" fill="none" stroke="var(--ok)" stroke-opacity="0.32" stroke-width="1"/>
+                <g class="ring-cw">
+                  <circle cx="180" cy="132" r="103" fill="none" stroke="var(--accent)" stroke-opacity="0.36" stroke-width="1" stroke-dasharray="3 7"/>
+                  <line x1="180" y1="22" x2="180" y2="34" stroke="var(--accent)" stroke-opacity="0.8" stroke-width="1.4"/>
+                  <line x1="290" y1="132" x2="278" y2="132" stroke="var(--accent)" stroke-opacity="0.8" stroke-width="1.4"/>
+                  <line x1="180" y1="242" x2="180" y2="230" stroke="var(--accent)" stroke-opacity="0.8" stroke-width="1.4"/>
+                  <line x1="70" y1="132" x2="82" y2="132" stroke="var(--accent)" stroke-opacity="0.8" stroke-width="1.4"/>
+                </g>
               </g>
 
-              <!-- Silicon Wafer Disk -->
-              <circle cx="180" cy="132" r="82" fill="var(--surface-elev)" stroke="var(--border-strong)" stroke-width="1.2"/>
-              <g clip-path="url(#heroWaferClip)">
+              <g class="inst-layer layer-align">
+                <g class="ring-ccw">
+                  <circle cx="180" cy="132" r="92" fill="none" stroke="var(--amber)" stroke-opacity="0.38" stroke-width="1" stroke-dasharray="20 14 4 14"/>
+                </g>
+              </g>
+
+              <!-- Load Layer: Silicon Wafer Disk & Flat Notch -->
+              <g class="inst-layer layer-wafer">
+                <circle cx="180" cy="132" r="82" fill="var(--surface-elev)" stroke="var(--border-strong)" stroke-width="1.3"/>
+                <g clip-path="url(#heroWaferClip)">
+                  <rect x="96" y="48" width="168" height="168" fill="url(#heroWaferSheen)"/>
+                  <line x1="160" y1="211" x2="200" y2="211" stroke="var(--muted)" stroke-opacity="0.45" stroke-width="2.2"/>
+                </g>
+              </g>
+
+              <!-- Inspect Layer: Die-Grid Matrix & Highlighted Dies -->
+              <g class="inst-layer layer-inspect" clip-path="url(#heroWaferClip)">
                 <rect x="96" y="48" width="168" height="168" fill="url(#heroDieGrid)"/>
-                <!-- Highlighted inspected dies -->
-                <rect x="144.8" y="112.8" width="14.4" height="14.4" rx="1.2" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-opacity="0.6" stroke-width="0.9"/>
-                <rect x="176.8" y="96.8" width="14.4" height="14.4" rx="1.2" fill="var(--accent)" fill-opacity="0.24" stroke="var(--accent)" stroke-opacity="0.7" stroke-width="0.9"/>
-                <rect x="192.8" y="128.8" width="14.4" height="14.4" rx="1.2" fill="var(--amber)" fill-opacity="0.20" stroke="var(--amber)" stroke-opacity="0.75" stroke-width="0.9"/>
-                <rect x="160.8" y="144.8" width="14.4" height="14.4" rx="1.2" fill="var(--ok)" fill-opacity="0.18" stroke="var(--ok)" stroke-opacity="0.55" stroke-width="0.9"/>
-                <line x1="160" y1="211" x2="200" y2="211" stroke="var(--muted)" stroke-opacity="0.35" stroke-width="2"/>
+                <rect x="144.8" y="112.8" width="14.4" height="14.4" rx="1.2" fill="var(--accent)" fill-opacity="0.22" stroke="var(--accent)" stroke-opacity="0.72" stroke-width="1"/>
+                <rect x="176.8" y="96.8" width="14.4" height="14.4" rx="1.2" fill="var(--accent)" fill-opacity="0.28" stroke="var(--accent)" stroke-opacity="0.82" stroke-width="1"/>
+                <rect x="192.8" y="128.8" width="14.4" height="14.4" rx="1.2" fill="var(--amber)" fill-opacity="0.24" stroke="var(--amber)" stroke-opacity="0.85" stroke-width="1"/>
+                <rect x="160.8" y="144.8" width="14.4" height="14.4" rx="1.2" fill="var(--ok)" fill-opacity="0.22" stroke="var(--ok)" stroke-opacity="0.72" stroke-width="1"/>
               </g>
 
-              <!-- Crosshair Reticle -->
-              <circle cx="180" cy="132" r="40" fill="none" stroke="var(--accent)" stroke-opacity="0.4" stroke-width="0.9"/>
-              <circle cx="180" cy="132" r="15" fill="none" stroke="var(--amber)" stroke-opacity="0.65" stroke-width="1"/>
-              <line x1="120" y1="132" x2="159" y2="132" stroke="var(--accent)" stroke-opacity="0.5" stroke-width="0.9"/>
-              <line x1="201" y1="132" x2="240" y2="132" stroke="var(--accent)" stroke-opacity="0.5" stroke-width="0.9"/>
-              <line x1="180" y1="72" x2="180" y2="111" stroke="var(--accent)" stroke-opacity="0.5" stroke-width="0.9"/>
-              <line x1="180" y1="153" x2="180" y2="192" stroke="var(--accent)" stroke-opacity="0.5" stroke-width="0.9"/>
-              <circle cx="180" cy="132" r="2.8" fill="var(--amber)"/>
+              <!-- Align Layer: Crosshair Reticle & ShotMark Target -->
+              <g class="inst-layer layer-align">
+                <circle cx="180" cy="132" r="40" fill="none" stroke="var(--accent)" stroke-opacity="0.46" stroke-width="1"/>
+                <circle cx="180" cy="132" r="15" fill="none" stroke="var(--amber)" stroke-opacity="0.78" stroke-width="1.2"/>
+                <line x1="120" y1="132" x2="159" y2="132" stroke="var(--accent)" stroke-opacity="0.58" stroke-width="1"/>
+                <line x1="201" y1="132" x2="240" y2="132" stroke="var(--accent)" stroke-opacity="0.58" stroke-width="1"/>
+                <line x1="180" y1="72" x2="180" y2="111" stroke="var(--accent)" stroke-opacity="0.58" stroke-width="1"/>
+                <line x1="180" y1="153" x2="180" y2="192" stroke="var(--accent)" stroke-opacity="0.58" stroke-width="1"/>
+                <circle cx="180" cy="132" r="3" fill="var(--amber)"/>
+              </g>
 
               <!-- Corner Annotations -->
               <text x="8" y="22" fill="var(--subtle)" font-family="var(--font-mono)" font-size="9.5">SHOTMARK · ALIGN</text>
@@ -1226,35 +1343,36 @@
               <text x="8" y="252" fill="var(--subtle)" font-family="var(--font-mono)" font-size="9.5">API · UI · LLM</text>
               <text x="352" y="252" text-anchor="end" fill="var(--subtle)" font-family="var(--font-mono)" font-size="9.5">ZHUHAI · CN</text>
             </svg>
-            <div class="pipeline-bar">
-              <span class="pipe-step is-active">LOAD</span>
+            <div class="pipeline-bar" role="group" aria-label="检测流程阶段">
+              <button type="button" class="pipe-step-btn" data-stage="load">LOAD</button>
               <span>→</span>
-              <span class="pipe-step">ALIGN</span>
+              <button type="button" class="pipe-step-btn is-active" data-stage="align">ALIGN</button>
               <span>→</span>
-              <span class="pipe-step">INSPECT</span>
+              <button type="button" class="pipe-step-btn" data-stage="inspect">INSPECT</button>
               <span>→</span>
-              <span class="pipe-step">VERIFY</span>
+              <button type="button" class="pipe-step-btn" data-stage="verify">VERIFY</button>
             </div>
+            <div class="inst-caption" id="instCaption">ALIGN · ShotMark 模板定位与坐标校准</div>
           </div>
         </div>
 
-        <!-- 4-Metric Strip -->
+        <!-- 4-Pillar Summary Strip -->
         <div class="metrics-strip">
           <div>
-            <div class="metric-val">4<span class="unit">段</span></div>
-            <div class="metric-label">业务、AI 与半导体设备跨领域实践</div>
+            <div class="metric-val">SDET</div>
+            <div class="metric-label">研发测试与自动化工程定位</div>
           </div>
           <div>
-            <div class="metric-val">50<span class="unit">+</span></div>
-            <div class="metric-label">API 自动化回归场景（覆盖率 ~85%）</div>
+            <div class="metric-val">GUI · API</div>
+            <div class="metric-label">Python · pytest · Playwright · Bruno</div>
           </div>
           <div>
-            <div class="metric-val">500<span class="unit">+</span></div>
-            <div class="metric-label">Text-to-SQL 评测查询与边界验证</div>
+            <div class="metric-val">Local</div>
+            <div class="metric-label">Go · Wails · PowerShell 桌面工具</div>
           </div>
           <div>
-            <div class="metric-val">5<span class="unit">层</span></div>
-            <div class="metric-label">自动化可靠性与诊断分层框架</div>
+            <div class="metric-val">5<span class="unit">步</span></div>
+            <div class="metric-label">测试分析、留痕与发版验收框架</div>
           </div>
         </div>
       </section>
@@ -1354,34 +1472,34 @@
           <div class="timeline" id="expTimeline">
             <article class="tl-item is-current" data-cat="semi">
               <div class="tl-top">
-                <h3 class="tl-company">珠海诚锋科技</h3>
+                <h3 class="tl-company">半导体设备 / 工业软件自动化测试</h3>
                 <span class="tl-date">2026.09 – 至今</span>
               </div>
               <div class="tl-role">
-                AOI 设备测试开发
+                测试开发工程师
                 <span class="status-pill">● 在职</span>
               </div>
               <ul class="tl-list">
-                <li><strong>核心检测链路：</strong>负责 AOI 光学检测主产品上位机软件测试，覆盖 Wafer / Die 检测、ShotMark 模板选择与绘制、点位配置、灰度/增益参数与结果展示。</li>
-                <li><strong>框架与自动化：</strong>落地“前置条件 → 主流程 → 异常流程 → 数据一致性 → 恢复能力”五步分析方法，推进显式等待、数据隔离与失败现场留痕的自动化体系建设。</li>
-                <li><strong>工业通信深化：</strong>围绕上位机与设备控制软件交互链路，系统梳理 EFEM、EAP、SEMI、PLC 状态迁移与异常恢复测试要点。</li>
+                <li><strong>核心链路测试：</strong>负责光学检测与半导体设备上位机软件测试，覆盖核心检测流程、模板与点位配置及检测结果展示。</li>
+                <li><strong>框架与自动化：</strong>落地“前置条件 → 主流程 → 异常与边界 → 数据一致性 → 恢复能力”五步分析方法，推进显式等待、数据隔离与失败现场留痕的自动化体系建设。</li>
+                <li><strong>工业通信深化：</strong>围绕上位机与设备控制软件交互链路，持续梳理状态机、报警互锁与通信异常恢复测试要点。</li>
               </ul>
               <div class="tl-metrics">
-                <span class="metric-chip">AOI 上位机</span>
-                <span class="metric-chip">Wafer / ShotMark</span>
-                <span class="metric-chip">EFEM · EAP · SEMI · PLC</span>
+                <span class="metric-chip">工业软件上位机</span>
+                <span class="metric-chip">自动化可靠性</span>
+                <span class="metric-chip">状态机与异常恢复</span>
               </div>
             </article>
 
             <article class="tl-item" data-cat="semi">
               <div class="tl-top">
-                <h3 class="tl-company">深圳长川科技 / 长川半导体</h3>
+                <h3 class="tl-company">半导体设备上位机软件测试</h3>
                 <span class="tl-date">2026.07 – 2026.09</span>
               </div>
               <div class="tl-role">软件测试助理工程师</div>
               <ul class="tl-list">
-                <li><strong>上位机验证：</strong>负责半导体设备上位机软件日常功能测试、长时间稳定性验证与配置项校验，遵循规范化测试与缺陷跟踪验证流程。</li>
-                <li><strong>脚本提效：</strong>针对高频重复的配置核对与环境准备环节编写辅助脚本，降低人工逐项比对耗时与漏检风险。</li>
+                <li><strong>上位机验证：</strong>参与半导体设备上位机日常功能测试、长时间稳定性验证与配置项校验，遵循规范化测试与缺陷跟踪流程。</li>
+                <li><strong>脚本提效：</strong>针对重复的配置核对与测试准备环节编写辅助脚本，降低人工逐项比对耗时。</li>
               </ul>
               <div class="tl-metrics">
                 <span class="metric-chip">稳定性测试</span>
@@ -1391,37 +1509,34 @@
 
             <article class="tl-item" data-cat="ai">
               <div class="tl-top">
-                <h3 class="tl-company">北京零壹视界科技有限公司</h3>
+                <h3 class="tl-company">企业 AI 应用与接口质量保障</h3>
                 <span class="tl-date">2025.09 – 2026.06</span>
               </div>
-              <div class="tl-role">AI 测试工程师（实习）</div>
+              <div class="tl-role">AI 测试（实习）</div>
               <ul class="tl-list">
-                <li><strong>Text-to-SQL 与 AI 平台：</strong>参与企业 AI 平台 POC、ChatBI、Text-to-SQL 与低代码平台测试，覆盖自然语言转 SQL 语义准确性、复杂查询边界与结果一致性验证。</li>
-                <li><strong>接口自动化提效：</strong>结合 Postman、Python、SQL 与 JMeter 参与构建并维护接口自动化回归场景，配合持续集成显著压缩回归周期。</li>
+                <li><strong>AI 应用评测：</strong>参与企业 AI 平台、ChatBI、Text-to-SQL 与低代码平台测试，覆盖自然语言转 SQL 语义准确性、复杂查询边界与结果一致性验证。</li>
+                <li><strong>接口自动化：</strong>结合 Python、Postman、SQL 与持续集成流程维护接口自动化回归场景，辅助缩短回归周期。</li>
               </ul>
               <div class="tl-metrics">
-                <span class="metric-chip">500+ SQL 查询</span>
-                <span class="metric-chip">20+ 缺陷定位</span>
-                <span class="metric-chip">50+ API 场景</span>
-                <span class="metric-chip">3天 → 1.5h</span>
+                <span class="metric-chip">ChatBI</span>
+                <span class="metric-chip">Text-to-SQL</span>
+                <span class="metric-chip">API 自动化</span>
               </div>
             </article>
 
             <article class="tl-item" data-cat="ai">
               <div class="tl-top">
-                <h3 class="tl-company">湖南展通佳创能源</h3>
+                <h3 class="tl-company">业务系统功能与性能测试</h3>
                 <span class="tl-date">2025.05 – 2025.08</span>
               </div>
               <div class="tl-role">软件测试（实习）</div>
               <ul class="tl-list">
-                <li><strong>功能测试：</strong>负责燃气业务系统核心模块需求拆解、测试用例设计与缺陷跟踪验证，建立清晰的回归基准。</li>
-                <li><strong>性能压测：</strong>基于 JMeter 搭建 100 线程并发压测场景，协助定位系统瓶颈并验证调优结果。</li>
+                <li><strong>功能测试：</strong>负责业务系统核心模块需求拆解、测试用例设计与缺陷跟踪验证，建立清晰的回归基准。</li>
+                <li><strong>性能压测：</strong>使用 JMeter 搭建并发压测场景，协助定位系统响应瓶颈并验证调优结果。</li>
               </ul>
               <div class="tl-metrics">
-                <span class="metric-chip">400+ 用例</span>
-                <span class="metric-chip">80+ 缺陷</span>
-                <span class="metric-chip">TPS +35%</span>
-                <span class="metric-chip">P95 2.8s → 1.6s</span>
+                <span class="metric-chip">功能与回归测试</span>
+                <span class="metric-chip">JMeter 压测</span>
               </div>
             </article>
           </div>
@@ -1445,36 +1560,38 @@
               <span class="sp-tag">● HANDS-ON</span>
             </div>
             <div class="skill-row">
-              <div class="skill-layer">LANGUAGES</div>
+              <div class="skill-layer">GUI &amp; API</div>
               <div class="skill-tags">
-                <span class="s-tag">Python</span>
-                <span class="s-tag">SQL</span>
+                <span class="s-tag accent">Python</span>
+                <span class="s-tag accent">pytest</span>
+                <span class="s-tag accent">Playwright</span>
+                <span class="s-tag">Bruno</span>
+              </div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-layer">LOCAL TOOLING</div>
+              <div class="skill-tags">
+                <span class="s-tag">Go</span>
+                <span class="s-tag">Wails</span>
+                <span class="s-tag">PowerShell</span>
                 <span class="s-tag">Git</span>
               </div>
             </div>
             <div class="skill-row">
-              <div class="skill-layer">AUTOMATION</div>
-              <div class="skill-tags">
-                <span class="s-tag accent">Pytest</span>
-                <span class="s-tag accent">Playwright</span>
-                <span class="s-tag">Selenium</span>
-                <span class="s-tag">Appium</span>
-              </div>
-            </div>
-            <div class="skill-row">
-              <div class="skill-layer">API &amp; PERF</div>
+              <div class="skill-layer">COMPAT &amp; PERF</div>
               <div class="skill-tags">
                 <span class="s-tag">Postman</span>
                 <span class="s-tag">JMeter</span>
-                <span class="s-tag">CI 回归配合</span>
+                <span class="s-tag">SQL</span>
+                <span class="s-tag">Selenium</span>
               </div>
             </div>
             <div class="skill-row">
               <div class="skill-layer">AI &amp; DOMAIN</div>
               <div class="skill-tags">
-                <span class="s-tag amber">ChatBI</span>
+                <span class="s-tag amber">AI / Agent 评测</span>
                 <span class="s-tag amber">Text-to-SQL</span>
-                <span class="s-tag">AOI 上位机</span>
+                <span class="s-tag">工业软件测试</span>
               </div>
             </div>
           </div>
@@ -1597,7 +1714,7 @@
       </section>
 
       <footer class="no-print">
-        <span>© 2026 秦宇 (Qin Yu) · 湖南涉外经济学院 软件工程本科（2022–2026）</span>
+        <span>© 2026 秦宇 (Qin Yu) · 2026 届软件工程本科 · 广东珠海</span>
         <span class="mono">
           <a href="https://github.com/yuyuyu6631" target="_blank" rel="noopener">github.com/yuyuyu6631</a>
           &nbsp;·&nbsp;
@@ -1618,7 +1735,11 @@
             <button type="button" class="focus-pill" data-focus="ai">偏 AI 测试与评测</button>
             <button type="button" class="focus-pill" data-focus="aoi">偏设备软件与自动化</button>
           </div>
-          <button type="button" class="btn btn-primary" id="printBtn">打印 / 导出 A4 PDF</button>
+          <div class="rc-group">
+            <button type="button" class="btn" id="copyMdBtn" style="padding:7px 12px;font-size:12.5px">复制 Markdown</button>
+            <a class="btn" href="./RESUME.md" download="QinYu_Resume.md" style="padding:7px 12px;font-size:12.5px">下载 MD</a>
+            <button type="button" class="btn btn-primary" id="printBtn" style="padding:7px 14px;font-size:12.5px">打印 / 导出 A4 PDF</button>
+          </div>
         </div>
         <div class="contact-inputs">
           <span class="rc-label">本地导出信息：</span>
@@ -1633,10 +1754,10 @@
         <header class="a4-head">
           <div>
             <h1 class="a4-name">秦宇</h1>
-            <p class="a4-role" id="resumeRole">求职意向：测试开发工程师 / AI 测试工程师 / 自动化测试工程师</p>
+            <p class="a4-role" id="resumeRole">求职意向：研发测试工程师 / SDET / 自动化测试 / AI &amp; Agent 评测</p>
           </div>
           <div class="a4-contact">
-            <div>在职 · 珠海诚锋科技 ｜ 2026 届软件工程本科</div>
+            <div>在职 · 广东珠海 ｜ 2026 届软件工程本科</div>
             <div>github.com/yuyuyu6631 ｜ yuyuyu6631.github.io</div>
             <div id="a4ContactLine">意向城市：珠海 / 深圳 / 广州</div>
           </div>
@@ -1644,65 +1765,64 @@
 
         <section class="a4-sec">
           <h2 class="a4-sec-title">个人简介 · Summary</h2>
-          <p id="resumeSummary">2026 届软件工程本科毕业生，具备企业 AI 平台（ChatBI / Text-to-SQL）、接口自动化与性能压测，以及半导体 / AOI 光学检测设备上位机软件测试实践经历。擅长将重复手工验证沉淀为分层自动化脚本、结构化测试框架与可追溯质量资产；善用 AI 编程工具提升脚本开发与分析效率，持续深化 Python 工程化、自动化可靠性设计及 AI / Agent 评测体系能力。</p>
+          <p id="resumeSummary">2026 届软件工程本科毕业生，当前从事半导体设备 / 工业软件相关自动化测试与测试开发工作。长期聚焦 Windows GUI 与 API 自动化测试（Python、pytest、Playwright、Bruno）、本地优先工具与可观测性（Go、Wails、PowerShell）及 AI &amp; Agent 评测与发版验收规范。擅长把重复手工验证沉淀为结构化用例、稳定脚本与可追溯的测试资产。</p>
         </section>
 
         <section class="a4-sec">
           <h2 class="a4-sec-title">技术能力 · Skills</h2>
           <ul>
-            <li><strong>编程与数据：</strong>Python、SQL、Git（具备自动化脚本编写、数据核对与提效实践；持续完善模块化、异常处理、日志与类型规范）。</li>
-            <li><strong>测试与自动化：</strong>Pytest、Playwright、Selenium、Appium、Postman、JMeter；熟悉接口自动化、UI 自动化、性能压测与 CI 回归配合。</li>
-            <li><strong>AI 应用测试：</strong>具备企业 AI 平台 POC、ChatBI 与 Text-to-SQL 功能及边界测试经验；持续推进 Agent 任务集、轨迹分析与回归评测。</li>
-            <li><strong>设备软件测试：</strong>熟悉 AOI 光学检测上位机核心检测链路（Wafer / ShotMark / 模板与点位设置 / 检测结果一致性），持续深化 EFEM / EAP / SEMI / PLC 通信测试。</li>
+            <li><strong>GUI &amp; API 自动化：</strong>Python、pytest、Playwright、Bruno、Selenium、Appium、Postman；关注显式等待、数据隔离、失败留痕与回归分层。</li>
+            <li><strong>本地工具与可观测性：</strong>Go、Wails、PowerShell、Git；关注轻量桌面工具、日志诊断与运行状态一致性核验。</li>
+            <li><strong>AI &amp; Agent 评测：</strong>具备企业 AI 平台、ChatBI 与 Text-to-SQL 功能及边界测试经验；持续推进任务集、轨迹分析与工具调用校验。</li>
+            <li><strong>性能与设备软件测试：</strong>SQL、JMeter；熟悉半导体设备 / 工业软件上位机核心链路测试及状态机、通信异常恢复测试。</li>
           </ul>
         </section>
 
         <section class="a4-sec">
-          <h2 class="a4-sec-title">工作与实习经历 · Experience</h2>
+          <h2 class="a4-sec-title">行业实践经历（脱敏版）· Experience</h2>
           <div id="expList">
             <div class="a4-exp" data-exp="aoi">
               <div class="a4-exp-head">
-                <div class="a4-exp-title">珠海诚锋科技 <span>｜ AOI 设备测试开发（在职）</span></div>
+                <div class="a4-exp-title">半导体设备 / 工业软件自动化测试 <span>｜ 测试开发（在职）</span></div>
                 <div class="a4-exp-date">2026.09 – 至今</div>
               </div>
               <ul>
-                <li><strong>核心链路测试：</strong>负责 AOI 光学检测主产品上位机软件测试，覆盖 Wafer / Die 检测、ShotMark 模板选择与绘制、点位配置、灰度/增益参数及结果展示。</li>
-                <li><strong>异常分析框架：</strong>建立“前置条件 → 主流程 → 异常流程（缺模板、点位越界、图像缺失、通信中断、超时、重复操作）→ 数据一致性 → 恢复能力”测试分析方法。</li>
-                <li><strong>自动化体系建设：</strong>推进主产品自动化测试，落实显式等待、数据环境隔离与失败现场留痕（日志/截图/上下文），逐步降低高频手工回归成本。</li>
-                <li><strong>工业通信深化：</strong>围绕上位机与设备控制软件交互链路，梳理 EFEM、EAP、SEMI、PLC 状态迁移、报警互锁与通信异常恢复测试要点。</li>
+                <li><strong>核心链路测试：</strong>负责光学检测与半导体设备上位机软件测试，覆盖核心检测流程、模板与点位配置及结果展示。</li>
+                <li><strong>异常分析框架：</strong>建立“前置条件 → 主流程 → 异常与边界 → 数据一致性 → 恢复能力”五步测试分析方法，推进显式等待、环境隔离与失败日志/截图留痕。</li>
+                <li><strong>工业通信深化：</strong>围绕上位机与设备控制软件交互链路，持续梳理状态机、报警互锁与通信异常恢复测试要点。</li>
               </ul>
             </div>
 
             <div class="a4-exp" data-exp="semi">
               <div class="a4-exp-head">
-                <div class="a4-exp-title">深圳长川科技 / 长川半导体 <span>｜ 软件测试助理工程师</span></div>
+                <div class="a4-exp-title">半导体设备上位机软件测试 <span>｜ 软件测试助理工程师</span></div>
                 <div class="a4-exp-date">2026.07 – 2026.09</div>
               </div>
               <ul>
-                <li><strong>上位机验证：</strong>负责半导体设备上位机软件日常功能测试、长时间稳定性验证与配置项校验，遵循规范化设备软件测试与缺陷跟踪验证流程。</li>
-                <li><strong>脚本提效：</strong>针对高频重复的配置核对与测试准备环节编写辅助脚本，降低人工逐项比对耗时与漏检风险。</li>
+                <li><strong>上位机验证：</strong>参与半导体设备上位机日常功能测试、长时间稳定性验证与配置项校验，遵循规范化测试与缺陷跟踪流程。</li>
+                <li><strong>脚本提效：</strong>针对重复的配置核对与测试准备环节编写辅助脚本，降低人工逐项比对耗时。</li>
               </ul>
             </div>
 
             <div class="a4-exp" data-exp="ai">
               <div class="a4-exp-head">
-                <div class="a4-exp-title">北京零壹视界科技有限公司 <span>｜ AI 测试工程师（实习）</span></div>
+                <div class="a4-exp-title">企业 AI 应用与接口质量保障 <span>｜ AI 测试（实习）</span></div>
                 <div class="a4-exp-date">2025.09 – 2026.06</div>
               </div>
               <ul>
-                <li><strong>AI 平台评测：</strong>参与企业 AI 平台 POC、ChatBI、Text-to-SQL 与低代码平台测试，覆盖自然语言转 SQL 语义准确性与复杂查询边界，累计验证 <strong>500+</strong> 查询并定位修复 <strong>20+</strong> 缺陷。</li>
-                <li><strong>接口自动化：</strong>结合 Postman、Python、SQL 与 JMeter 维护 <strong>50+</strong> API 自动化场景（覆盖率约 <strong>85%</strong>），配合持续集成将单轮回归耗时由约 <strong>3 天</strong> 缩短至 <strong>1.5 小时</strong>。</li>
+                <li><strong>AI 平台评测：</strong>参与企业 AI 平台、ChatBI、Text-to-SQL 与低代码平台测试，覆盖自然语言转 SQL 语义准确性、复杂查询边界与结果一致性验证。</li>
+                <li><strong>接口自动化：</strong>结合 Python、Postman、SQL 与持续集成流程维护接口自动化回归场景，辅助缩短回归耗时。</li>
               </ul>
             </div>
 
             <div class="a4-exp" data-exp="perf">
               <div class="a4-exp-head">
-                <div class="a4-exp-title">湖南展通佳创能源 <span>｜ 软件测试（实习）</span></div>
+                <div class="a4-exp-title">业务系统功能与性能测试 <span>｜ 软件测试（实习）</span></div>
                 <div class="a4-exp-date">2025.05 – 2025.08</div>
               </div>
               <ul>
-                <li><strong>业务功能测试：</strong>负责燃气业务系统核心模块功能测试，完成需求拆解、用例设计与缺陷跟踪，累计执行 <strong>400+</strong> 用例并提交 <strong>80+</strong> 缺陷。</li>
-                <li><strong>性能压测分析：</strong>基于 JMeter 搭建 <strong>100 线程</strong> 并发压测场景，协助定位瓶颈并验证调优结果，推动 TPS 提升约 <strong>35%</strong>，P95 响应时间由约 <strong>2.8s</strong> 降至 <strong>1.6s</strong>。</li>
+                <li><strong>业务功能测试：</strong>负责业务系统核心模块需求拆解、测试用例设计与缺陷跟踪验证。</li>
+                <li><strong>性能压测分析：</strong>使用 JMeter 搭建并发压测场景，协助定位系统响应瓶颈并验证调优结果。</li>
               </ul>
             </div>
           </div>
@@ -1711,15 +1831,15 @@
         <section class="a4-sec">
           <h2 class="a4-sec-title">工程沉淀与个人实践 · Practice</h2>
           <ul>
-            <li><strong>分层自动化可靠性规范：</strong>梳理单元/组件、API、UI、设备集成与风险回归五层测试职责，明确显式等待、用例独立性、失败留痕与可追溯执行报告标准。</li>
-            <li><strong>跨 AI 助手个人知识库与工作流：</strong>基于 GitHub 维护结构化个人上下文与技术文档体系，明确隐私与设备隔离边界，结合本地工具与自动化工作流沉淀可迁移的测试方法。</li>
+            <li><strong>发版验收与自动化可靠性规范：</strong>梳理单元/组件、API、UI、设备集成与风险回归五层职责，明确显式等待、用例独立性、失败留痕与可追溯报告标准。</li>
+            <li><strong>跨 AI 助手个人知识库与工作流：</strong>基于 GitHub 维护结构化个人上下文与技术文档体系，明确隐私边界，结合本地工具与自动化脚本沉淀可迁移的测试方法。</li>
           </ul>
         </section>
 
         <section class="a4-sec">
           <h2 class="a4-sec-title">教育背景 · Education</h2>
           <div class="a4-exp-head">
-            <div class="a4-exp-title">湖南涉外经济学院 <span>｜ 软件工程（本科）</span></div>
+            <div class="a4-exp-title">软件工程（本科） <span>｜ 2026 届应届毕业生</span></div>
             <div class="a4-exp-date">2022.09 – 2026.06</div>
           </div>
         </section>
@@ -1740,13 +1860,78 @@
       }
 
       const savedTheme = localStorage.getItem('qy-theme');
-      applyTheme(savedTheme || 'light');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
 
       document.getElementById('themeBtn').addEventListener('click', () => {
         const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         applyTheme(next);
         localStorage.setItem('qy-theme', next);
       });
+
+      // Scroll progress hairline & ScrollSpy active link
+      const progressBar = document.getElementById('scrollProgress');
+      const navLinks = document.querySelectorAll('.nav-link[data-anchor]');
+      function updateScrollProgress() {
+        const doc = document.documentElement;
+        const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
+        progressBar.style.width = pct.toFixed(1) + '%';
+      }
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
+      if ('IntersectionObserver' in window) {
+        const sections = ['focus', 'experience', 'skills', 'methodology'].map(id => document.getElementById(id)).filter(Boolean);
+        const spy = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              navLinks.forEach(l => l.classList.toggle('is-active', l.dataset.anchor === id));
+            }
+          });
+        }, { rootMargin: '-32% 0px -55% 0px' });
+        sections.forEach(s => spy.observe(s));
+      }
+
+      // Interactive Optical Wafer Reticle controller
+      const instCard = document.getElementById('instCard');
+      const instCaption = document.getElementById('instCaption');
+      const pipeBtns = document.querySelectorAll('.pipe-step-btn');
+      const stages = ['load', 'align', 'inspect', 'verify'];
+      const stageMeta = {
+        load: 'LOAD · 配方加载、权限校验与晶圆/数据隔离前置检查',
+        align: 'ALIGN · ShotMark 模板定位与坐标校准',
+        inspect: 'INSPECT · Die 网格采集检测、灰度/增益与异常注入验证',
+        verify: 'VERIFY · 界面/日志/落盘文件/设备反馈一致性核验'
+      };
+      let stageIdx = 1;
+      let cycleTimer = null;
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function setStage(stage) {
+        instCard.setAttribute('data-stage', stage);
+        instCaption.textContent = stageMeta[stage];
+        pipeBtns.forEach(b => b.classList.toggle('is-active', b.dataset.stage === stage));
+        stageIdx = Math.max(0, stages.indexOf(stage));
+      }
+      function startCycle() {
+        if (reducedMotion || cycleTimer) return;
+        cycleTimer = setInterval(() => {
+          stageIdx = (stageIdx + 1) % stages.length;
+          setStage(stages[stageIdx]);
+        }, 3200);
+      }
+      function stopCycle() {
+        if (cycleTimer) { clearInterval(cycleTimer); cycleTimer = null; }
+      }
+      pipeBtns.forEach(btn => {
+        btn.addEventListener('click', () => { stopCycle(); setStage(btn.dataset.stage); });
+        btn.addEventListener('mouseenter', () => { stopCycle(); setStage(btn.dataset.stage); });
+      });
+      instCard.addEventListener('mouseenter', stopCycle);
+      instCard.addEventListener('mouseleave', startCycle);
+      startCycle();
 
       // View switcher
       const segBtns = document.querySelectorAll('.seg-btn');
@@ -1762,6 +1947,9 @@
           b.classList.toggle('active', on);
           b.setAttribute('aria-selected', String(on));
         });
+        if (name === 'resume') {
+          navLinks.forEach(l => l.classList.remove('is-active'));
+        }
         if (anchor) {
           setTimeout(() => {
             const target = document.getElementById(anchor);
@@ -1770,6 +1958,7 @@
         } else {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
+        setTimeout(updateScrollProgress, 120);
       }
 
       segBtns.forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
@@ -1847,23 +2036,48 @@
       ];
 
       const mTabs = document.querySelectorAll('.m-tab');
+      const methodPanel = document.getElementById('methodPanel');
       const mpCheck = document.getElementById('mpCheck');
       const mpRisk = document.getElementById('mpRisk');
       const mpAuto = document.getElementById('mpAuto');
+      let currentStep = 0;
 
-      function renderStep(idx) {
-        const d = stepsData[idx];
-        mpCheck.textContent = d.check;
-        mpRisk.textContent = d.risk;
-        mpAuto.textContent = d.auto;
+      function renderStep(idx, animate) {
+        currentStep = idx;
+        const apply = () => {
+          const d = stepsData[idx];
+          mpCheck.textContent = d.check;
+          mpRisk.textContent = d.risk;
+          mpAuto.textContent = d.auto;
+          methodPanel.classList.remove('is-switching');
+        };
         mTabs.forEach((t, i) => {
           const active = i === idx;
           t.classList.toggle('active', active);
           t.setAttribute('aria-selected', String(active));
         });
+        if (animate && !reducedMotion) {
+          methodPanel.classList.add('is-switching');
+          setTimeout(apply, 110);
+        } else {
+          apply();
+        }
       }
-      renderStep(0);
-      mTabs.forEach(t => t.addEventListener('click', () => renderStep(Number(t.dataset.step))));
+      renderStep(0, false);
+      mTabs.forEach(t => {
+        t.addEventListener('click', () => renderStep(Number(t.dataset.step), true));
+        t.addEventListener('keydown', e => {
+          if (e.key === 'ArrowRight') {
+            const next = (currentStep + 1) % stepsData.length;
+            renderStep(next, true);
+            mTabs[next].focus();
+          } else if (e.key === 'ArrowLeft') {
+            const prev = (currentStep - 1 + stepsData.length) % stepsData.length;
+            renderStep(prev, true);
+            mTabs[prev].focus();
+          }
+        });
+      });
 
       // Resume Role Focus Switcher
       const modes = {
@@ -1918,6 +2132,39 @@
         contactLine.textContent = parts.join(' ｜ ');
       }
       [inPhone, inEmail, inCity].forEach(inp => inp.addEventListener('input', updateContact));
+
+      // Copy current resume as clean Markdown
+      const copyMdBtn = document.getElementById('copyMdBtn');
+      copyMdBtn.addEventListener('click', async () => {
+        const lines = [
+          '# 秦宇',
+          '',
+          '**' + roleEl.textContent + '**  ',
+          '**当前状态**：在职 · 广东珠海（半导体设备 / 工业软件自动化测试）  ',
+          '**学历背景**：软件工程（本科，2022.09 – 2026.06，2026 届）  ',
+          '**联系方式**：' + contactLine.textContent + '  ',
+          '**GitHub**：https://github.com/yuyuyu6631',
+          '',
+          '## 个人简介',
+          summaryEl.textContent.trim(),
+          '',
+          '## 工作与实习经历',
+        ];
+        expList.querySelectorAll('.a4-exp').forEach(exp => {
+          const title = exp.querySelector('.a4-exp-title').innerText.replace(/\s+/g, ' ').trim();
+          const date = exp.querySelector('.a4-exp-date').textContent.trim();
+          lines.push('', `### ${title} (${date})`);
+          exp.querySelectorAll('li').forEach(li => lines.push('- ' + li.textContent.trim()));
+        });
+        try {
+          await navigator.clipboard.writeText(lines.join('\n'));
+          const old = copyMdBtn.textContent;
+          copyMdBtn.textContent = '已复制 ✓';
+          setTimeout(() => { copyMdBtn.textContent = old; }, 1600);
+        } catch (err) {
+          copyMdBtn.textContent = '请点击「下载 MD」';
+        }
+      });
 
       // Print
       document.getElementById('printBtn').addEventListener('click', () => window.print());
